@@ -1,11 +1,11 @@
 ---
 author: Gunn Kim
-date: '2026-12-06T00:00:00+09:00'
+date: '2026-12-06T02:18:00+09:00'
 title: '좋은 선수와 좋은 감독은 다르다'
 subtitle: '골 때리는 그녀들에서 대구FC의 승격까지, 최성용이라는 지도자'
 description: '골 때리는 그녀들에서 발견한 최성용 감독의 리더십. 2026년 대구FC의 감독 교체 전후 경기 데이터를 통해 좋은 선수와 좋은 지도자의 차이, 그리고 조직의 성과를 만들어내는 리더의 역할을 생각해 본다.'
 summary: '골 때리는 그녀들에서 대구FC의 승격까지, 최성용이라는 지도자'
-draft: true
+draft: false
 slug: "choi-sung-yong-leadership"
 tags:
   - essay
