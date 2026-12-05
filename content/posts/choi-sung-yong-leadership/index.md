@@ -33,6 +33,11 @@ cover:
 
 12월 5일, 대구FC는 서울 목동종합운동장에서 열린 승격 플레이오프에서 서울 이랜드를 2-0으로 꺾고 강등 한 시즌 만에 K리그1 복귀를 확정했다. 시즌 도중 수석코치에서 감독으로 부임한 최성용은 흔들리던 팀을 재정비하고 결국 승격이라는 결과를 만들어냈다. 경기 종료 휘슬이 울리자 그는 참았던 눈물을 터뜨렸다.
 
+<figure class="photo-fig">
+<img src="photo-promotion-celebration.jpg" alt="빗속 목동종합운동장에서 검은 패딩을 입은 최성용 감독이 승격 확정 직후 코치진과 함께 활짝 웃으며 환호하는 모습" width="1024" height="682" loading="lazy" decoding="async" style="width:100%;height:auto">
+<figcaption style="font-size:13px;font-weight:400">2026년 12월 5일 승격 확정 순간 코치진·선수단과 기뻐하는 최성용 감독 · 사진 한국프로축구연맹, <a href="https://isplus.com/article/view/isp202612050050">일간스포츠</a></figcaption>
+</figure>
+
 개인적으로 그의 성공이 유독 반가웠다. 몇 년 전부터 그가 정식으로 프로팀의 지휘봉을 잡으면 어떤 성과를 만들어낼지 궁금했기 때문이다. 흥미롭게도 내가 최성용이라는 지도자에게 관심을 갖게 된 계기는 프로축구가 아닌 한 TV 예능 프로그램이었다.
 
 ## 예능 프로그램에서 발견한 지도자의 가능성
@@ -45,9 +50,24 @@ SBS의 〈골 때리는 그녀들〉을 보다 보면 선수들의 성장 못지
 
 흥미로운 것은 장비를 사용한 목적이었다. 선수들의 부족한 체력을 지적하기 위해서가 아니라, 그들이 경기 마지막까지 뛸 수 있는 능력을 갖추고 있다는 사실을 확인시켜 주기 위해서였다. 탑걸은 챌린지리그에서 3전 전승을 거두며 슈퍼리그로 승격했다.
 
+<figure class="photo-fig">
+<img src="photo-topgirl-superleague.jpg" alt="골 때리는 그녀들 방송 화면. 경기 직후 FC탑걸 선수들이 인조잔디 위에 누워 기뻐하고, 화면 아래에 FC탑걸 3전 무패 슈퍼리그 진출 자막이 있다" width="1280" height="728" loading="lazy" decoding="async" style="width:100%;height:auto">
+<figcaption style="font-size:13px;font-weight:400">2022년 챌린지리그 3전 전승으로 슈퍼리그 진출을 확정한 FC탑걸 · 화면 SBS 〈골 때리는 그녀들〉, <a href="https://ent.sbs.co.kr/news/article.do?article_id=E10010256504">SBS연예뉴스</a></figcaption>
+</figure>
+
 이듬해 최성용은 리그에서 방출된 FC발라드림을 맡았다. 그는 부임하면서 선수 개개인의 장단점을 분석한 노트를 직접 준비해 전달했다. 자신이 원하는 축구를 선수들에게 일방적으로 주입하기보다, 주어진 선수들로 어떤 축구를 할 수 있을지를 먼저 고민한 것이다.
 
+<figure class="photo-fig">
+<img src="photo-balladream-notes.jpg" alt="골 때리는 그녀들 방송 화면. 청재킷을 입은 최성용 감독이 탁자에 앉아 종이를 들고 선수들에게 설명하고, 최성용 감독의 분석노트, FC발라드림 선수들의 장단점 자막이 있다" width="1280" height="708" loading="lazy" decoding="async" style="width:100%;height:auto">
+<figcaption style="font-size:13px;font-weight:400">2023년 FC발라드림 첫 만남에서 선수별 분석 노트를 건네는 최성용 · 화면 SBS 〈골 때리는 그녀들〉, <a href="https://ent.sbs.co.kr/news/article.do?article_id=E10010274517">SBS연예뉴스</a></figcaption>
+</figure>
+
 발라드림은 SBS컵 결승전에서 경기 종료 3초를 남기고 동점골을 터뜨렸고, 연장전에서 역전승을 거두며 초대 우승팀이 됐다. 최성용은 당시까지 프로그램에서 지휘한 일곱 경기를 모두 승리로 이끌었다.
+
+<figure class="photo-fig">
+<img src="photo-balladream-sbscup.jpg" alt="골 때리는 그녀들 방송 화면. 연장 골든골을 넣은 FC발라드림 서기 선수가 두 팔을 벌리고 달려 나가고, SBS컵 최종 우승 FC발라드림 자막이 있다" width="1280" height="728" loading="lazy" decoding="async" style="width:100%;height:auto">
+<figcaption style="font-size:13px;font-weight:400">2023년 SBS컵 결승 연장 골든골로 초대 우승을 차지한 FC발라드림 · 화면 SBS 〈골 때리는 그녀들〉, <a href="https://ent.sbs.co.kr/news/article.do?article_id=E10010278991">SBS연예뉴스</a></figcaption>
+</figure>
 
 물론 축구 예능에서의 성과만으로 프로축구 감독의 능력을 판단할 수는 없다. 선수들의 수준도, 전술의 복잡성도, 성적에 대한 압박도 전혀 다르다. 방송을 통해 시청자가 접하는 모습 역시 편집된 일부에 불과하다.
 
@@ -65,6 +85,11 @@ SBS의 〈골 때리는 그녀들〉을 보다 보면 선수들의 성장 못지
 
 최성용은 2011년 강원FC 2군 코치로 지도자 생활을 시작했다. 이후 수원 삼성과 중국 프로축구 구단에서 코치 생활을 이어갔고, 수석코치와 감독대행, 국가대표팀 코치도 경험했다. 2026년 대구FC의 정식 감독이 되기까지 약 15년의 시간이 있었다.
 
+<figure class="photo-fig">
+<img src="photo-choi-dugout-smile.jpg" alt="검은 대구FC 폴로셔츠를 입은 최성용 감독이 벤치 앞에서 환하게 웃고 있는 모습" width="1024" height="682" loading="lazy" decoding="async" style="width:100%;height:auto">
+<figcaption style="font-size:13px;font-weight:400">코치 생활 15년 만에 대구FC 감독이 된 최성용 · 사진 한국프로축구연맹, <a href="https://www.starnewskorea.com/sports/2026/05/31/2026053015145366648">스타뉴스</a></figcaption>
+</figure>
+
 선수로서 축구를 잘하는 것과 다른 선수들이 축구를 잘하도록 만드는 것은 서로 다른 일이다. 자신이 선수 시절 경험했던 성공의 방식을 다른 선수들에게 그대로 적용할 수도 없다. 선수마다 신체적 조건과 기술, 판단 능력, 성격과 동기가 다르기 때문이다.
 
 지도자는 각기 다른 능력을 가진 선수들을 이해하고, 그 능력이 서로 보완될 수 있도록 팀을 설계해야 한다. 자신의 능력을 발휘하는 사람이 아니라 다른 사람의 능력이 발휘될 수 있는 환경을 만드는 사람인 셈이다.
@@ -80,6 +105,11 @@ SBS의 〈골 때리는 그녀들〉을 보다 보면 선수들의 성장 못지
 그러나 이후 다섯 경기에서 2무 3패를 기록하며 순위는 7위까지 떨어졌다. 특히 심각한 문제는 수비였다. 개막전을 제외한 일곱 경기에서 모두 두 골 이상을 허용했다. 첫 여덟 경기에서 내준 골만 17골로, 당시 K리그2 17개 구단 가운데 가장 많은 실점이었다.
 
 결국 대구FC는 4월 20일 김병수 감독을 경질하고 수석코치였던 최성용을 감독으로 선임했다. 외부에서 새로운 감독을 영입하는 대신 선수단과 팀의 문제를 이미 파악하고 있던 내부 지도자에게 지휘봉을 맡긴 것이다.
+
+<figure class="photo-fig">
+<img src="photo-choi-appointed.jpg" alt="팔짱을 낀 최성용 감독 사진 아래 대구FC 16대 감독 CHOI SUNG YONG 글씨가 적힌 구단 발표 이미지" width="960" height="1200" loading="lazy" decoding="async" style="width:100%;height:auto">
+<figcaption style="font-size:13px;font-weight:400">2026년 4월 20일 대구FC가 발표한 16대 감독 최성용 · 사진 대구FC 제공, <a href="https://www.yna.co.kr/view/AKR20260420080800007">연합뉴스</a></figcaption>
+</figure>
 
 ### 경기당 승점이 약 49% 증가했다
 
@@ -144,6 +174,11 @@ SBS의 〈골 때리는 그녀들〉을 보다 보면 선수들의 성장 못지
 
 실제로 최성용은 부임 직후 기존의 포백 중심 수비를 스리백으로 전환하는 등 수비 조직을 재정비했다. 감독 데뷔전이었던 5월 3일 경남FC와의 경기에서 대구는 2-0으로 승리했다. 49일 만의 승리이자 개막전 이후 처음으로 기록한 무실점 경기였다.
 
+<figure class="photo-fig">
+<img src="photo-debut-win.jpg" alt="대구FC 벤치 앞에서 최성용 감독이 득점한 세징야와 마주 보며 웃고, 뒤의 코치와 선수들이 손을 들어 환호하는 모습" width="1024" height="682" loading="lazy" decoding="async" style="width:100%;height:auto">
+<figcaption style="font-size:13px;font-weight:400">5월 3일 경남FC전, 세징야의 득점에 기뻐하는 최성용 감독 · 사진 한국프로축구연맹, <a href="https://star.ohmynews.com/NWS_Web/OhmyStar/at_pg.aspx?CNTN_CD=A0003230755&amp;PAGE_CD=N0002&amp;BLCK_NO=&amp;CMPT_CD=M0147">오마이스타</a></figcaption>
+</figure>
+
 흥미로운 것은 팀의 모든 것을 바꾸려고 하지 않았다는 점이다. 감독 교체 이전에도 대구는 경기당 두 골을 넣을 정도의 공격력을 갖추고 있었다. 승점을 쌓지 못하는 이유는 공격력이 부족해서가 아니라, 어렵게 만들어낸 득점 이상의 실점을 허용하는 데 있었다.
 
 최성용 감독 체제에서 가장 크게 개선된 부분은 바로 그 수비였다.
@@ -158,7 +193,17 @@ SBS의 〈골 때리는 그녀들〉을 보다 보면 선수들의 성장 못지
 
 한국 야구를 대표하는 스타였던 이승엽은 별도의 프로 지도자 경험 없이 2023시즌 두산 베어스의 감독으로 부임했다. 첫 두 시즌 연속 포스트시즌에 진출하기는 했지만 포스트시즌에서는 한 번도 승리하지 못했고, 2025년 팀이 9위까지 떨어지자 계약 기간을 채우지 못하고 물러났다.
 
+<figure class="photo-fig">
+<img src="photo-lee-seungyeop.jpg" alt="두산 베어스 점퍼를 입은 이승엽 감독이 구단 사무실에서 인터뷰하는 모습" width="1200" height="892" loading="lazy" decoding="async" style="width:100%;height:auto">
+<figcaption style="font-size:13px;font-weight:400">2023년 11월 인터뷰하는 이승엽 당시 두산 베어스 감독 · 사진 <a href="https://www.yna.co.kr/view/AKR20250602138500007">연합뉴스</a></figcaption>
+</figure>
+
 또 다른 한국 야구의 전설 이종범은 2025년 KT 위즈의 코치로 활동하던 중 시즌 도중 팀을 떠나 야구 예능 프로그램 〈최강야구〉의 감독을 맡았다. 순위 경쟁이 한창이던 시기에 프로팀 코치가 방송 프로그램으로 자리를 옮겼다는 점에서 적지 않은 논란이 일었다.
+
+<figure class="photo-fig">
+<img src="photo-lee-jongbeom.jpg" alt="정장 차림의 이종범이 행사장에서 손가락으로 브이 자를 그리며 웃는 모습" width="1200" height="681" loading="lazy" decoding="async" style="width:100%;height:auto">
+<figcaption style="font-size:13px;font-weight:400">이종범 전 KT 위즈 코치 · 사진 한경DB, <a href="https://www.hankyung.com/article/2025062854767">한국경제</a></figcaption>
+</figure>
 
 예능 프로그램에 출연하는 것 자체가 문제라고 생각하지는 않는다. 이 글의 주인공인 최성용 역시 예능 프로그램에서 지도자로 활동했다. 다만 예능 프로그램이라는 활동 무대와는 별개로, 지도자로서 자신의 경력을 어떻게 쌓아가는지, 그리고 이미 맡은 조직에 대한 책임을 어떻게 이행하는지는 생각해 볼 문제다.
 
@@ -172,6 +217,11 @@ SBS의 〈골 때리는 그녀들〉을 보다 보면 선수들의 성장 못지
 
 최성용이 정식 감독이 되기까지 보낸 15년이라는 시간에 관심이 가는 이유도 여기에 있다. 선수 생활 이후의 지도자 경력은 단순히 감독이 되기 위해 기다린 시간이 아니라, 선수와는 다른 직업의 전문성을 쌓아가는 과정이었을 것이다.
 
+<figure class="photo-fig">
+<img src="photo-choi-arms-crossed.jpg" alt="관중석을 등지고 팔짱을 낀 채 경기장을 바라보는 최성용 감독" width="1024" height="682" loading="lazy" decoding="async" style="width:100%;height:auto">
+<figcaption style="font-size:13px;font-weight:400">최성용 대구FC 감독 · 사진 한국프로축구연맹, <a href="https://www.starnewskorea.com/sports/2026/05/31/2026053015145366648">스타뉴스</a></figcaption>
+</figure>
+
 ## 승리의 공은 선수에게, 실패의 책임은 자신에게
 
 지도자의 역량은 팀이 승리했을 때보다 오히려 기대했던 결과를 얻지 못했을 때 더 잘 드러나기도 한다.
@@ -182,9 +232,19 @@ SBS의 〈골 때리는 그녀들〉을 보다 보면 선수들의 성장 못지
 
 그로부터 약 6개월 뒤, 승격을 확정한 최성용 감독의 기자회견에서도 비슷한 모습을 발견할 수 있었다. 선수들은 중요한 경기를 앞두고 자발적으로 합숙하며 팀의 분위기를 만들었다. 최 감독은 세징야와 한국영을 비롯한 선수들의 헌신을 이야기했고, 그동안 팀을 도와준 식당 직원과 버스 기사에게도 감사의 마음을 전했다.
 
+<figure class="photo-fig">
+<img src="photo-press-conference.jpg" alt="비에 젖은 머리의 최성용 감독이 후원사 로고 벽 앞에서 마이크를 두고 기자회견을 하는 모습" width="450" height="317" loading="lazy" decoding="async" style="max-width:100%;height:auto">
+<figcaption style="font-size:13px;font-weight:400">12월 5일 승격 확정 뒤 기자회견에 나선 최성용 감독 · 사진 <a href="https://www.fourfourtwo.co.kr/news/articleView.html?idxno=101822">포포투</a></figcaption>
+</figure>
+
 문득 2023년 발라드림이 우승했을 때 최성용이 선수들에게 보냈던 영상 편지가 떠올랐다. 그는 당시 선수들에게 이렇게 말했다.
 
 > 감독은 선수들이 만들어주는 거다.
+
+<figure class="photo-fig">
+<img src="photo-balladream-quote.jpg" alt="골 때리는 그녀들 방송 화면. 회색 티셔츠를 입은 최성용이 발라드림 선수 옆에 앉아 이야기하고, 감독은 선수들이 만들어주는 거야 자막이 있다" width="1280" height="728" loading="lazy" decoding="async" style="width:100%;height:auto">
+<figcaption style="font-size:13px;font-weight:400">2023년 10월 방송에서 “감독은 선수들이 만들어주는 거야”라고 말하는 최성용 · 화면 SBS 〈골 때리는 그녀들〉, <a href="https://ent.sbs.co.kr/news/article.do?article_id=E10010278991">SBS연예뉴스</a></figcaption>
+</figure>
 
 아마추어 선수들을 지도하는 예능 프로그램에서 우승했을 때와 프로축구에서 승격이라는 결과를 만들어냈을 때, 그가 보여준 태도에는 닮은 점이 있었다.
 
@@ -197,6 +257,11 @@ SBS의 〈골 때리는 그녀들〉을 보다 보면 선수들의 성장 못지
 최성용 감독의 진정한 시험은 이제부터일지도 모른다. K리그2에서 승격을 이뤄내는 것과 K리그1에서 경쟁력을 유지하는 것은 또 다른 과제다. 한 시즌의 성공만으로 그를 완성된 지도자라고 평가하기에는 이르다.
 
 그럼에도 이번 대구FC의 승격은 충분히 주목할 만한 성과다. 오랜 시간 코치로 경험을 쌓고, 서로 다른 능력을 가진 선수들을 지도하고, 마침내 자신이 책임져야 할 팀을 맡아 구체적인 변화를 만들어냈다. 몇 년 전 축구 예능에서 그의 지도 방식을 보며 가졌던 기대가 프로축구의 성과로 이어졌다는 점에서 개인적으로도 반가운 일이다.
+
+<figure class="photo-fig">
+<img src="photo-promotion-fans.jpg" alt="비옷을 입은 대구FC 원정 팬들이 관중석을 하늘색으로 채운 가운데 큰 깃발이 흔들리고, 선수들이 트랙 앞에서 팬들에게 다가가는 모습" width="1024" height="683" loading="lazy" decoding="async" style="width:100%;height:auto">
+<figcaption style="font-size:13px;font-weight:400">12월 5일 승격 플레이오프, 고재현의 추가골 뒤 환호하는 대구 팬들과 선수단 · 사진 한국프로축구연맹, <a href="https://isplus.com/article/view/isp202612050050">일간스포츠</a></figcaption>
+</figure>
 
 올해 K리그2에서 이정효 감독과 최성용 감독의 이야기가 흥미로운 이유도 어쩌면 비슷하다. 두 사람 모두 선수 시절의 명성에 의존하기보다 지도자로서 쌓아온 전문성과 실제 성과를 통해 자신을 증명하고 있다.
 
