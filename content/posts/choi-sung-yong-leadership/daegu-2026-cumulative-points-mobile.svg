@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" width="400" height="520" role="img" aria-labelledby="t d" lang="ko">
+<title id="t">2026년 대구FC 정규리그 경기별 누적 승점</title>
+<desc id="d">치른 경기 수(0~32)에 따른 누적 승점 선그래프. 감독 교체 이전 8경기 회색 선은 11점(경기당 1.38점), 4월 20일 최성용 감독 부임 뒤 24경기 하늘색 선은 49점을 더해 60점(경기당 2.04점)에 이른다. 기존 페이스를 단순 연장하면 44점이며 인과 추정이 아니다.</desc>
+<!-- render_figures.py v1 · 원자료 daegu-2026-regular.csv / daegu-2026-po.csv -->
+<style>
+  text{font-family:"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","NanumGothic",sans-serif}
+  .bg{fill:#ffffff}
+  .ink{fill:#1f2328} .sub{fill:#59636e} .faint{fill:#8a929b}
+  .grid{stroke:#e4e7eb} .axis{stroke:#8a929b}
+  .pre{stroke:#8c939a} .preF{fill:#8c939a} .preT{fill:#5f666d}
+  .post{stroke:#1e88cf} .postF{fill:#1e88cf} .postT{fill:#1673b1}
+  .w{fill:#2b8fd0} .d{fill:#9aa1a8} .l{fill:#d0453f} .b{fill:#eceef1}
+  .on{fill:#ffffff} .bT{fill:#6e7781}
+  .card{fill:#f5f7f9;stroke:#d8dde3}
+  .appoint{stroke:#1f2328}
+  @media (prefers-color-scheme: dark){
+    .bg{fill:#1d1e20}
+    .ink{fill:#e7e8ea} .sub{fill:#aab0b7} .faint{fill:#8b9197}
+    .grid{stroke:#34373b} .axis{stroke:#6b7177}
+    .pre{stroke:#a3aab2} .preF{fill:#a3aab2} .preT{fill:#b6bcc3}
+    .post{stroke:#5cb9f2} .postF{fill:#5cb9f2} .postT{fill:#7cc8f5}
+    .w{fill:#2a86c2} .d{fill:#686e75} .l{fill:#c23f3a} .b{fill:#2c2f33}
+    .on{fill:#ffffff} .bT{fill:#8f959b}
+    .card{fill:#26282b;stroke:#3a3d42}
+    .appoint{stroke:#e7e8ea}
+  }
+</style>
+<rect class="bg" x="0" y="0" width="400" height="520" rx="10"/>
+<text x="16.0" y="28.0" class="sub" font-size="15" text-anchor="start">누적 승점(점) · 실제 치른 경기 순서, 휴식 라운드 제외</text>
+<line class="grid" x1="44" x2="384" y1="392.0" y2="392.0" stroke-width="1"/>
+<text x="36.0" y="397.0" class="sub" font-size="14" text-anchor="end">0</text>
+<line class="grid" x1="44" x2="384" y1="339.0" y2="339.0" stroke-width="1"/>
+<text x="36.0" y="344.0" class="sub" font-size="14" text-anchor="end">10</text>
+<line class="grid" x1="44" x2="384" y1="286.0" y2="286.0" stroke-width="1"/>
+<text x="36.0" y="291.0" class="sub" font-size="14" text-anchor="end">20</text>
+<line class="grid" x1="44" x2="384" y1="233.0" y2="233.0" stroke-width="1"/>
+<text x="36.0" y="238.0" class="sub" font-size="14" text-anchor="end">30</text>
+<line class="grid" x1="44" x2="384" y1="180.0" y2="180.0" stroke-width="1"/>
+<text x="36.0" y="185.0" class="sub" font-size="14" text-anchor="end">40</text>
+<line class="grid" x1="44" x2="384" y1="127.0" y2="127.0" stroke-width="1"/>
+<text x="36.0" y="132.0" class="sub" font-size="14" text-anchor="end">50</text>
+<line class="grid" x1="44" x2="384" y1="74.0" y2="74.0" stroke-width="1"/>
+<text x="36.0" y="79.0" class="sub" font-size="14" text-anchor="end">60</text>
+<line class="axis" x1="44" x2="384" y1="392.0" y2="392.0" stroke-width="1.5"/>
+<text x="44.0" y="412.0" class="sub" font-size="14" text-anchor="middle">0</text>
+<text x="129.0" y="412.0" class="sub" font-size="14" text-anchor="middle">8</text>
+<text x="214.0" y="412.0" class="sub" font-size="14" text-anchor="middle">16</text>
+<text x="299.0" y="412.0" class="sub" font-size="14" text-anchor="middle">24</text>
+<text x="384.0" y="412.0" class="sub" font-size="14" text-anchor="middle">32</text>
+<text x="384.0" y="432.0" class="sub" font-size="14" text-anchor="end">치른 경기 수 →</text>
+<line class="appoint" x1="129.0" x2="129.0" y1="68" y2="392.0" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="135.0" y="82.0" class="ink" font-size="15" text-anchor="start" font-weight="700">4/20 최성용 감독 부임</text>
+<text x="135.0" y="101.0" class="sub" font-size="14" text-anchor="start">(8경기 뒤)</text>
+<line class="pre" x1="129.0" y1="333.7" x2="384.0" y2="158.8" stroke-width="1.5" stroke-dasharray="2 5" opacity="0.9"/>
+<text x="384.0" y="317.8" class="preT" font-size="14" text-anchor="end">점선: 기존 페이스였다면 44점</text>
+<text x="384.0" y="334.8" class="faint" font-size="13" text-anchor="end">(단순 연장, 인과 추정 아님)</text>
+<polyline class="pre" points="44.0,392.0 54.6,376.1 65.2,360.2 75.9,344.3 86.5,344.3 97.1,344.3 107.8,339.0 118.4,333.7 129.0,333.7" fill="none" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline class="post" points="129.0,333.7 139.6,317.8 150.2,312.5 160.9,296.6 171.5,280.7 182.1,275.4 192.8,259.5 203.4,243.6 214.0,227.7 224.6,222.4 235.2,222.4 245.9,222.4 256.5,206.5 267.1,190.6 277.8,185.3 288.4,169.4 299.0,164.1 309.6,148.2 320.2,148.2 330.9,132.3 341.5,116.4 352.1,111.1 362.8,95.2 373.4,79.3 384.0,74.0" fill="none" stroke-width="3.5" stroke-linejoin="round"/>
+<circle class="preF" cx="54.6" cy="376.1" r="2.6"/>
+<circle class="preF" cx="65.2" cy="360.2" r="2.6"/>
+<circle class="preF" cx="75.9" cy="344.3" r="2.6"/>
+<circle class="preF" cx="86.5" cy="344.3" r="2.6"/>
+<circle class="preF" cx="97.1" cy="344.3" r="2.6"/>
+<circle class="preF" cx="107.8" cy="339.0" r="2.6"/>
+<circle class="preF" cx="118.4" cy="333.7" r="2.6"/>
+<circle class="preF" cx="129.0" cy="333.7" r="2.6"/>
+<circle class="postF" cx="139.6" cy="317.8" r="2.6"/>
+<circle class="postF" cx="150.2" cy="312.5" r="2.6"/>
+<circle class="postF" cx="160.9" cy="296.6" r="2.6"/>
+<circle class="postF" cx="171.5" cy="280.7" r="2.6"/>
+<circle class="postF" cx="182.1" cy="275.4" r="2.6"/>
+<circle class="postF" cx="192.8" cy="259.5" r="2.6"/>
+<circle class="postF" cx="203.4" cy="243.6" r="2.6"/>
+<circle class="postF" cx="214.0" cy="227.7" r="2.6"/>
+<circle class="postF" cx="224.6" cy="222.4" r="2.6"/>
+<circle class="postF" cx="235.2" cy="222.4" r="2.6"/>
+<circle class="postF" cx="245.9" cy="222.4" r="2.6"/>
+<circle class="postF" cx="256.5" cy="206.5" r="2.6"/>
+<circle class="postF" cx="267.1" cy="190.6" r="2.6"/>
+<circle class="postF" cx="277.8" cy="185.3" r="2.6"/>
+<circle class="postF" cx="288.4" cy="169.4" r="2.6"/>
+<circle class="postF" cx="299.0" cy="164.1" r="2.6"/>
+<circle class="postF" cx="309.6" cy="148.2" r="2.6"/>
+<circle class="postF" cx="320.2" cy="148.2" r="2.6"/>
+<circle class="postF" cx="330.9" cy="132.3" r="2.6"/>
+<circle class="postF" cx="341.5" cy="116.4" r="2.6"/>
+<circle class="postF" cx="352.1" cy="111.1" r="2.6"/>
+<circle class="postF" cx="362.8" cy="95.2" r="2.6"/>
+<circle class="postF" cx="373.4" cy="79.3" r="2.6"/>
+<circle class="postF" cx="384.0" cy="74.0" r="2.6"/>
+<circle class="preF" cx="129.0" cy="333.7" r="5.5"/>
+<circle class="postF" cx="384.0" cy="74.0" r="5.5"/>
+<text x="137.0" y="353.7" class="preT" font-size="16" text-anchor="start" font-weight="700">11점</text>
+<text x="376.0" y="64.0" class="postT" font-size="16" text-anchor="end" font-weight="700">60점</text>
+<text x="48.0" y="233.0" class="preT" font-size="14" text-anchor="start" font-weight="700">교체 이전</text>
+<text x="48.0" y="251.0" class="preT" font-size="14" text-anchor="start">8경기 11점</text>
+<text x="48.0" y="269.0" class="preT" font-size="14" text-anchor="start">경기당 1.38</text>
+<text x="135.0" y="142.9" class="postT" font-size="14" text-anchor="start" font-weight="700">부임 이후 24경기 49점</text>
+<text x="135.0" y="160.9" class="postT" font-size="14" text-anchor="start" font-weight="700">경기당 2.04</text>
+<text x="16.0" y="458.0" class="faint" font-size="11" text-anchor="start">자료: All Football(Dongqiudi) 경기 결과,</text>
+<text x="16.0" y="474.0" class="faint" font-size="11" text-anchor="start">연합뉴스·대구신문 교차 확인 · 공식 K리그 기록 아님</text>
+<text x="16.0" y="490.0" class="faint" font-size="11" text-anchor="start">정규리그 32경기 · 기준일 2026-12-06 · 그림 Gunn Kim</text>
+</svg>

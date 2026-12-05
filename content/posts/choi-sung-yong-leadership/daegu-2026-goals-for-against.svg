@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" width="760" height="450" role="img" aria-labelledby="t d" lang="ko">
+<title id="t">감독 교체 전후 대구FC의 경기당 득점과 실점</title>
+<desc id="d">묶은 막대그래프. 경기당 득점은 감독 교체 이전 2.00골에서 부임 이후 1.92골로 -4.2%, 경기당 실점은 2.13골에서 1.00골로 -52.9%. 경기당 득실차는 -0.13에서 +0.92로 바뀌었다.</desc>
+<!-- render_figures.py v1 · 원자료 daegu-2026-regular.csv / daegu-2026-po.csv -->
+<style>
+  text{font-family:"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","NanumGothic",sans-serif}
+  .bg{fill:#ffffff}
+  .ink{fill:#1f2328} .sub{fill:#59636e} .faint{fill:#8a929b}
+  .grid{stroke:#e4e7eb} .axis{stroke:#8a929b}
+  .pre{stroke:#8c939a} .preF{fill:#8c939a} .preT{fill:#5f666d}
+  .post{stroke:#1e88cf} .postF{fill:#1e88cf} .postT{fill:#1673b1}
+  .w{fill:#2b8fd0} .d{fill:#9aa1a8} .l{fill:#d0453f} .b{fill:#eceef1}
+  .on{fill:#ffffff} .bT{fill:#6e7781}
+  .card{fill:#f5f7f9;stroke:#d8dde3}
+  .appoint{stroke:#1f2328}
+  @media (prefers-color-scheme: dark){
+    .bg{fill:#1d1e20}
+    .ink{fill:#e7e8ea} .sub{fill:#aab0b7} .faint{fill:#8b9197}
+    .grid{stroke:#34373b} .axis{stroke:#6b7177}
+    .pre{stroke:#a3aab2} .preF{fill:#a3aab2} .preT{fill:#b6bcc3}
+    .post{stroke:#5cb9f2} .postF{fill:#5cb9f2} .postT{fill:#7cc8f5}
+    .w{fill:#2a86c2} .d{fill:#686e75} .l{fill:#c23f3a} .b{fill:#2c2f33}
+    .on{fill:#ffffff} .bT{fill:#8f959b}
+    .card{fill:#26282b;stroke:#3a3d42}
+    .appoint{stroke:#e7e8ea}
+  }
+</style>
+<rect class="bg" x="0" y="0" width="760" height="450" rx="10"/>
+<text x="16.0" y="28.0" class="sub" font-size="14" text-anchor="start">경기당 골(골/경기) · 같은 축, 0에서 시작</text>
+<rect class="preF" x="16" y="42" width="16" height="16" rx="3"/>
+<text x="38.0" y="55.0" class="ink" font-size="13" text-anchor="start">감독 교체 이전 8경기</text>
+<rect class="postF" x="179" y="42" width="16" height="16" rx="3"/>
+<text x="200.8" y="55.0" class="ink" font-size="13" text-anchor="start">최성용 감독 부임 이후 24경기</text>
+<line class="grid" x1="64" x2="600" y1="340.0" y2="340.0" stroke-width="1"/>
+<text x="56.0" y="345.0" class="sub" font-size="13" text-anchor="end">0.0</text>
+<line class="grid" x1="64" x2="600" y1="288.0" y2="288.0" stroke-width="1"/>
+<text x="56.0" y="293.0" class="sub" font-size="13" text-anchor="end">0.5</text>
+<line class="grid" x1="64" x2="600" y1="236.0" y2="236.0" stroke-width="1"/>
+<text x="56.0" y="241.0" class="sub" font-size="13" text-anchor="end">1.0</text>
+<line class="grid" x1="64" x2="600" y1="184.0" y2="184.0" stroke-width="1"/>
+<text x="56.0" y="189.0" class="sub" font-size="13" text-anchor="end">1.5</text>
+<line class="grid" x1="64" x2="600" y1="132.0" y2="132.0" stroke-width="1"/>
+<text x="56.0" y="137.0" class="sub" font-size="13" text-anchor="end">2.0</text>
+<line class="grid" x1="64" x2="600" y1="80.0" y2="80.0" stroke-width="1"/>
+<text x="56.0" y="85.0" class="sub" font-size="13" text-anchor="end">2.5</text>
+<rect class="preF" x="122.0" y="132.0" width="72" height="208.0"/>
+<text x="158.0" y="124.0" class="preT" font-size="16" text-anchor="middle" font-weight="700">2.00</text>
+<rect class="postF" x="202.0" y="140.7" width="72" height="199.3"/>
+<text x="238.0" y="132.7" class="postT" font-size="16" text-anchor="middle" font-weight="700">1.92</text>
+<text x="198.0" y="364.0" class="ink" font-size="15" text-anchor="middle" font-weight="700">경기당 득점</text>
+<text x="198.0" y="386.0" class="sub" font-size="14" text-anchor="middle">2.00 → 1.92 (-4.2%)</text>
+<rect class="preF" x="390.0" y="119.0" width="72" height="221.0"/>
+<text x="426.0" y="111.0" class="preT" font-size="16" text-anchor="middle" font-weight="700">2.13</text>
+<rect class="postF" x="470.0" y="236.0" width="72" height="104.0"/>
+<text x="506.0" y="228.0" class="postT" font-size="16" text-anchor="middle" font-weight="700">1.00</text>
+<text x="466.0" y="364.0" class="ink" font-size="15" text-anchor="middle" font-weight="700">경기당 실점</text>
+<text x="466.0" y="386.0" class="postT" font-size="14" text-anchor="middle" font-weight="700">2.13 → 1.00 (-52.9%)</text>
+<line class="axis" x1="64" x2="600" y1="340" y2="340" stroke-width="1.5"/>
+<rect class="card" x="624" y="100" width="120" height="118" rx="8" stroke-width="1"/>
+<text x="638.0" y="128.0" class="sub" font-size="14" text-anchor="start">경기당 득실차</text>
+<text x="638.0" y="160.0" class="preT" font-size="22" text-anchor="start" font-weight="700">-0.13</text>
+<text x="638.0" y="196.0" class="postT" font-size="22" text-anchor="start" font-weight="700">→ +0.92</text>
+<text x="16.0" y="420.0" class="faint" font-size="11" text-anchor="start">자료: All Football(Dongqiudi) 경기 결과, 연합뉴스·대구신문 보도로 교차 확인 · 공식 K리그 기록 아님</text>
+<text x="16.0" y="436.0" class="faint" font-size="11" text-anchor="start">정규리그 32경기(휴식 2라운드·코리아컵·PO 제외) · 기준일 2026-12-06 · 그림 Gunn Kim</text>
+</svg>
