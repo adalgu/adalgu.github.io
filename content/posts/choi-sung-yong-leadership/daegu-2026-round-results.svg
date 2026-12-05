@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 614" width="760" height="614" role="img" aria-labelledby="t d" lang="ko">
+<title id="t">2026년 대구FC 라운드별 승·무·패</title>
+<desc id="d">1~34라운드 결과 타일. 1~8라운드는 김병수 감독 체제 3승 2무 3패, 8라운드 뒤 4월 20일 최성용 감독 부임. 9·28라운드는 휴식. 부임 후 무패 구간은 10~18라운드 9경기(6승 3무), 21~26라운드 6경기(4승 2무), 29~34라운드 6경기(4승 2무). 승격 플레이오프는 별도로 준PO 화성 1:1, PO 서울 이랜드 2:0. 전체 순서: 1R 승 2R 승 3R 승 4R 패 5R 패 6R 무 7R 무 8R 패 9R 휴 10R 승 11R 무 12R 승 13R 승 14R 무 15R 승 16R 승 17R 승 18R 무 19R 패 20R 패 21R 승 22R 승 23R 무 24R 승 25R 무 26R 승 27R 패 28R 휴 29R 승 30R 승 31R 무 32R 승 33R 승 34R 무</desc>
+<!-- render_figures.py v1 · 원자료 daegu-2026-regular.csv / daegu-2026-po.csv -->
+<style>
+  text{font-family:"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","NanumGothic",sans-serif}
+  .bg{fill:#ffffff}
+  .ink{fill:#1f2328} .sub{fill:#59636e} .faint{fill:#8a929b}
+  .grid{stroke:#e4e7eb} .axis{stroke:#8a929b}
+  .pre{stroke:#8c939a} .preF{fill:#8c939a} .preT{fill:#5f666d}
+  .post{stroke:#1e88cf} .postF{fill:#1e88cf} .postT{fill:#1673b1}
+  .w{fill:#2b8fd0} .d{fill:#9aa1a8} .l{fill:#d0453f} .b{fill:#eceef1}
+  .on{fill:#ffffff} .bT{fill:#6e7781}
+  .card{fill:#f5f7f9;stroke:#d8dde3}
+  .appoint{stroke:#1f2328}
+  @media (prefers-color-scheme: dark){
+    .bg{fill:#1d1e20}
+    .ink{fill:#e7e8ea} .sub{fill:#aab0b7} .faint{fill:#8b9197}
+    .grid{stroke:#34373b} .axis{stroke:#6b7177}
+    .pre{stroke:#a3aab2} .preF{fill:#a3aab2} .preT{fill:#b6bcc3}
+    .post{stroke:#5cb9f2} .postF{fill:#5cb9f2} .postT{fill:#7cc8f5}
+    .w{fill:#2a86c2} .d{fill:#686e75} .l{fill:#c23f3a} .b{fill:#2c2f33}
+    .on{fill:#ffffff} .bT{fill:#8f959b}
+    .card{fill:#26282b;stroke:#3a3d42}
+    .appoint{stroke:#e7e8ea}
+  }
+</style>
+<rect class="bg" x="0" y="0" width="760" height="614" rx="10"/>
+<text x="16.0" y="28.0" class="sub" font-size="14" text-anchor="start">1~34라운드 정규리그 결과 · 9라운드씩 한 줄</text>
+<rect class="w" x="16" y="40" width="16" height="16" rx="3"/>
+<text x="38.0" y="53.0" class="ink" font-size="13" text-anchor="start">승</text>
+<rect class="d" x="74" y="40" width="16" height="16" rx="3"/>
+<text x="96.0" y="53.0" class="ink" font-size="13" text-anchor="start">무</text>
+<rect class="l" x="132" y="40" width="16" height="16" rx="3"/>
+<text x="154.0" y="53.0" class="ink" font-size="13" text-anchor="start">패</text>
+<rect class="b" x="190" y="40" width="16" height="16" rx="3"/>
+<text x="212.0" y="53.0" class="ink" font-size="13" text-anchor="start">휴식</text>
+<text x="104.0" y="117.0" class="sub" font-size="14" text-anchor="end">1~9R</text>
+<rect class="w" x="118" y="84" width="62" height="56" rx="5"/>
+<text x="123.0" y="98.0" class="on" font-size="11" text-anchor="start">1</text>
+<text x="149.0" y="120.0" class="on" font-size="22" text-anchor="middle" font-weight="700">승</text>
+<text x="149.0" y="134.0" class="on" font-size="11" text-anchor="middle">1-0</text>
+<rect class="w" x="186" y="84" width="62" height="56" rx="5"/>
+<text x="191.0" y="98.0" class="on" font-size="11" text-anchor="start">2</text>
+<text x="217.0" y="120.0" class="on" font-size="22" text-anchor="middle" font-weight="700">승</text>
+<text x="217.0" y="134.0" class="on" font-size="11" text-anchor="middle">4-2</text>
+<rect class="w" x="254" y="84" width="62" height="56" rx="5"/>
+<text x="259.0" y="98.0" class="on" font-size="11" text-anchor="start">3</text>
+<text x="285.0" y="120.0" class="on" font-size="22" text-anchor="middle" font-weight="700">승</text>
+<text x="285.0" y="134.0" class="on" font-size="11" text-anchor="middle">3-2</text>
+<rect class="l" x="322" y="84" width="62" height="56" rx="5"/>
+<text x="327.0" y="98.0" class="on" font-size="11" text-anchor="start">4</text>
+<text x="353.0" y="120.0" class="on" font-size="22" text-anchor="middle" font-weight="700">패</text>
+<text x="353.0" y="134.0" class="on" font-size="11" text-anchor="middle">1-3</text>
+<rect class="l" x="390" y="84" width="62" height="56" rx="5"/>
+<text x="395.0" y="98.0" class="on" font-size="11" text-anchor="start">5</text>
+<text x="421.0" y="120.0" class="on" font-size="22" text-anchor="middle" font-weight="700">패</text>
+<text x="421.0" y="134.0" class="on" font-size="11" text-anchor="middle">1-3</text>
+<rect class="d" x="458" y="84" width="62" height="56" rx="5"/>
+<text x="463.0" y="98.0" class="on" font-size="11" text-anchor="start">6</text>
+<text x="489.0" y="120.0" class="on" font-size="22" text-anchor="middle" font-weight="700">무</text>
+<text x="489.0" y="134.0" class="on" font-size="11" text-anchor="middle">3-3</text>
+<rect class="d" x="526" y="84" width="62" height="56" rx="5"/>
+<text x="531.0" y="98.0" class="on" font-size="11" text-anchor="start">7</text>
+<text x="557.0" y="120.0" class="on" font-size="22" text-anchor="middle" font-weight="700">무</text>
+<text x="557.0" y="134.0" class="on" font-size="11" text-anchor="middle">2-2</text>
+<rect class="l" x="594" y="84" width="62" height="56" rx="5"/>
+<text x="599.0" y="98.0" class="on" font-size="11" text-anchor="start">8</text>
+<text x="625.0" y="120.0" class="on" font-size="22" text-anchor="middle" font-weight="700">패</text>
+<text x="625.0" y="134.0" class="on" font-size="11" text-anchor="middle">1-2</text>
+<rect class="b" x="662" y="84" width="62" height="56" rx="5"/>
+<text x="667.0" y="98.0" class="bT" font-size="11" text-anchor="start">9</text>
+<text x="693.0" y="120.0" class="bT" font-size="22" text-anchor="middle" font-weight="700">휴</text>
+<text x="104.0" y="217.0" class="sub" font-size="14" text-anchor="end">10~18R</text>
+<rect class="w" x="118" y="184" width="62" height="56" rx="5"/>
+<text x="123.0" y="198.0" class="on" font-size="11" text-anchor="start">10</text>
+<text x="149.0" y="220.0" class="on" font-size="22" text-anchor="middle" font-weight="700">승</text>
+<text x="149.0" y="234.0" class="on" font-size="11" text-anchor="middle">2-0</text>
+<rect class="d" x="186" y="184" width="62" height="56" rx="5"/>
+<text x="191.0" y="198.0" class="on" font-size="11" text-anchor="start">11</text>
+<text x="217.0" y="220.0" class="on" font-size="22" text-anchor="middle" font-weight="700">무</text>
+<text x="217.0" y="234.0" class="on" font-size="11" text-anchor="middle">0-0</text>
+<rect class="w" x="254" y="184" width="62" height="56" rx="5"/>
+<text x="259.0" y="198.0" class="on" font-size="11" text-anchor="start">12</text>
+<text x="285.0" y="220.0" class="on" font-size="22" text-anchor="middle" font-weight="700">승</text>
+<text x="285.0" y="234.0" class="on" font-size="11" text-anchor="middle">4-1</text>
+<rect class="w" x="322" y="184" width="62" height="56" rx="5"/>
+<text x="327.0" y="198.0" class="on" font-size="11" text-anchor="start">13</text>
+<text x="353.0" y="220.0" class="on" font-size="22" text-anchor="middle" font-weight="700">승</text>
+<text x="353.0" y="234.0" class="on" font-size="11" text-anchor="middle">3-0</text>
+<rect class="d" x="390" y="184" width="62" height="56" rx="5"/>
+<text x="395.0" y="198.0" class="on" font-size="11" text-anchor="start">14</text>
+<text x="421.0" y="220.0" class="on" font-size="22" text-anchor="middle" font-weight="700">무</text>
+<text x="421.0" y="234.0" class="on" font-size="11" text-anchor="middle">1-1</text>
+<rect class="w" x="458" y="184" width="62" height="56" rx="5"/>
+<text x="463.0" y="198.0" class="on" font-size="11" text-anchor="start">15</text>
+<text x="489.0" y="220.0" class="on" font-size="22" text-anchor="middle" font-weight="700">승</text>
+<text x="489.0" y="234.0" class="on" font-size="11" text-anchor="middle">1-0</text>
+<rect class="w" x="526" y="184" width="62" height="56" rx="5"/>
+<text x="531.0" y="198.0" class="on" font-size="11" text-anchor="start">16</text>
+<text x="557.0" y="220.0" class="on" font-size="22" text-anchor="middle" font-weight="700">승</text>
+<text x="557.0" y="234.0" class="on" font-size="11" text-anchor="middle">5-1</text>
+<rect class="w" x="594" y="184" width="62" height="56" rx="5"/>
+<text x="599.0" y="198.0" class="on" font-size="11" text-anchor="start">17</text>
+<text x="625.0" y="220.0" class="on" font-size="22" text-anchor="middle" font-weight="700">승</text>
+<text x="625.0" y="234.0" class="on" font-size="11" text-anchor="middle">3-2</text>
+<rect class="d" x="662" y="184" width="62" height="56" rx="5"/>
+<text x="667.0" y="198.0" class="on" font-size="11" text-anchor="start">18</text>
+<text x="693.0" y="220.0" class="on" font-size="22" text-anchor="middle" font-weight="700">무</text>
+<text x="693.0" y="234.0" class="on" font-size="11" text-anchor="middle">1-1</text>
+<text x="104.0" y="317.0" class="sub" font-size="14" text-anchor="end">19~27R</text>
+<rect class="l" x="118" y="284" width="62" height="56" rx="5"/>
+<text x="123.0" y="298.0" class="on" font-size="11" text-anchor="start">19</text>
+<text x="149.0" y="320.0" class="on" font-size="22" text-anchor="middle" font-weight="700">패</text>
+<text x="149.0" y="334.0" class="on" font-size="11" text-anchor="middle">1-2</text>
+<rect class="l" x="186" y="284" width="62" height="56" rx="5"/>
+<text x="191.0" y="298.0" class="on" font-size="11" text-anchor="start">20</text>
+<text x="217.0" y="320.0" class="on" font-size="22" text-anchor="middle" font-weight="700">패</text>
+<text x="217.0" y="334.0" class="on" font-size="11" text-anchor="middle">1-5</text>
+<rect class="w" x="254" y="284" width="62" height="56" rx="5"/>
+<text x="259.0" y="298.0" class="on" font-size="11" text-anchor="start">21</text>
+<text x="285.0" y="320.0" class="on" font-size="22" text-anchor="middle" font-weight="700">승</text>
+<text x="285.0" y="334.0" class="on" font-size="11" text-anchor="middle">1-0</text>
+<rect class="w" x="322" y="284" width="62" height="56" rx="5"/>
+<text x="327.0" y="298.0" class="on" font-size="11" text-anchor="start">22</text>
+<text x="353.0" y="320.0" class="on" font-size="22" text-anchor="middle" font-weight="700">승</text>
+<text x="353.0" y="334.0" class="on" font-size="11" text-anchor="middle">2-0</text>
+<rect class="d" x="390" y="284" width="62" height="56" rx="5"/>
+<text x="395.0" y="298.0" class="on" font-size="11" text-anchor="start">23</text>
+<text x="421.0" y="320.0" class="on" font-size="22" text-anchor="middle" font-weight="700">무</text>
+<text x="421.0" y="334.0" class="on" font-size="11" text-anchor="middle">1-1</text>
+<rect class="w" x="458" y="284" width="62" height="56" rx="5"/>
+<text x="463.0" y="298.0" class="on" font-size="11" text-anchor="start">24</text>
+<text x="489.0" y="320.0" class="on" font-size="22" text-anchor="middle" font-weight="700">승</text>
+<text x="489.0" y="334.0" class="on" font-size="11" text-anchor="middle">2-1</text>
+<rect class="d" x="526" y="284" width="62" height="56" rx="5"/>
+<text x="531.0" y="298.0" class="on" font-size="11" text-anchor="start">25</text>
+<text x="557.0" y="320.0" class="on" font-size="22" text-anchor="middle" font-weight="700">무</text>
+<text x="557.0" y="334.0" class="on" font-size="11" text-anchor="middle">0-0</text>
+<rect class="w" x="594" y="284" width="62" height="56" rx="5"/>
+<text x="599.0" y="298.0" class="on" font-size="11" text-anchor="start">26</text>
+<text x="625.0" y="320.0" class="on" font-size="22" text-anchor="middle" font-weight="700">승</text>
+<text x="625.0" y="334.0" class="on" font-size="11" text-anchor="middle">3-1</text>
+<rect class="l" x="662" y="284" width="62" height="56" rx="5"/>
+<text x="667.0" y="298.0" class="on" font-size="11" text-anchor="start">27</text>
+<text x="693.0" y="320.0" class="on" font-size="22" text-anchor="middle" font-weight="700">패</text>
+<text x="693.0" y="334.0" class="on" font-size="11" text-anchor="middle">1-2</text>
+<text x="104.0" y="417.0" class="sub" font-size="14" text-anchor="end">28~34R</text>
+<rect class="b" x="118" y="384" width="62" height="56" rx="5"/>
+<text x="123.0" y="398.0" class="bT" font-size="11" text-anchor="start">28</text>
+<text x="149.0" y="420.0" class="bT" font-size="22" text-anchor="middle" font-weight="700">휴</text>
+<rect class="w" x="186" y="384" width="62" height="56" rx="5"/>
+<text x="191.0" y="398.0" class="on" font-size="11" text-anchor="start">29</text>
+<text x="217.0" y="420.0" class="on" font-size="22" text-anchor="middle" font-weight="700">승</text>
+<text x="217.0" y="434.0" class="on" font-size="11" text-anchor="middle">3-1</text>
+<rect class="w" x="254" y="384" width="62" height="56" rx="5"/>
+<text x="259.0" y="398.0" class="on" font-size="11" text-anchor="start">30</text>
+<text x="285.0" y="420.0" class="on" font-size="22" text-anchor="middle" font-weight="700">승</text>
+<text x="285.0" y="434.0" class="on" font-size="11" text-anchor="middle">4-2</text>
+<rect class="d" x="322" y="384" width="62" height="56" rx="5"/>
+<text x="327.0" y="398.0" class="on" font-size="11" text-anchor="start">31</text>
+<text x="353.0" y="420.0" class="on" font-size="22" text-anchor="middle" font-weight="700">무</text>
+<text x="353.0" y="434.0" class="on" font-size="11" text-anchor="middle">2-2</text>
+<rect class="w" x="390" y="384" width="62" height="56" rx="5"/>
+<text x="395.0" y="398.0" class="on" font-size="11" text-anchor="start">32</text>
+<text x="421.0" y="420.0" class="on" font-size="22" text-anchor="middle" font-weight="700">승</text>
+<text x="421.0" y="434.0" class="on" font-size="11" text-anchor="middle">1-0</text>
+<rect class="w" x="458" y="384" width="62" height="56" rx="5"/>
+<text x="463.0" y="398.0" class="on" font-size="11" text-anchor="start">33</text>
+<text x="489.0" y="420.0" class="on" font-size="22" text-anchor="middle" font-weight="700">승</text>
+<text x="489.0" y="434.0" class="on" font-size="11" text-anchor="middle">3-0</text>
+<rect class="d" x="526" y="384" width="62" height="56" rx="5"/>
+<text x="531.0" y="398.0" class="on" font-size="11" text-anchor="start">34</text>
+<text x="557.0" y="420.0" class="on" font-size="22" text-anchor="middle" font-weight="700">무</text>
+<text x="557.0" y="434.0" class="on" font-size="11" text-anchor="middle">1-1</text>
+<line class="appoint" x1="659.0" x2="659.0" y1="66" y2="146" stroke-width="2.5"/>
+<text x="655.0" y="76.0" class="ink" font-size="13" text-anchor="end" font-weight="700">4/20 최성용 감독 부임 ▸</text>
+<path class="post" d="M118,248 v6 H724 v-6" fill="none" stroke-width="2"/>
+<text x="421.0" y="270.0" class="postT" font-size="13" text-anchor="middle" font-weight="700">9경기 무패 (6승 3무)</text>
+<path class="post" d="M254,348 v6 H656 v-6" fill="none" stroke-width="2"/>
+<text x="455.0" y="370.0" class="postT" font-size="13" text-anchor="middle" font-weight="700">6경기 무패 (4승 2무)</text>
+<path class="post" d="M186,448 v6 H588 v-6" fill="none" stroke-width="2"/>
+<text x="387.0" y="470.0" class="postT" font-size="13" text-anchor="middle" font-weight="700">6경기 무패 (4승 2무)</text>
+<rect class="card" x="16" y="476" width="728" height="78" rx="8" stroke-width="1"/>
+<text x="28.0" y="500.0" class="ink" font-size="14" text-anchor="start" font-weight="700">승격 플레이오프 · 정규리그와 별도</text>
+<text x="28.0" y="524.0" class="ink" font-size="13" text-anchor="start">준PO 12/2 화성 1:1 무 (정규리그 상위 순위로 통과)</text>
+<text x="28.0" y="548.0" class="ink" font-size="13" text-anchor="start">PO 12/5 서울 이랜드 2:0 승 · K리그1 승격</text>
+<text x="16.0" y="576.0" class="faint" font-size="11" text-anchor="start">자료: All Football(Dongqiudi) 경기 결과, 연합뉴스·대구신문 보도로 교차 확인 · 공식 K리그 기록 아님</text>
+<text x="16.0" y="592.0" class="faint" font-size="11" text-anchor="start">휴식 = 17개 팀 리그의 쉬는 라운드 · 코리아컵 제외 · 기준일 2026-12-06 · 그림 Gunn Kim</text>
+</svg>
