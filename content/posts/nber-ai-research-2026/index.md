@@ -5,6 +5,7 @@ title: '2026년 NBER AI 연구 지도'
 summary: '2026년 11월 28일 기준 · NBER 워킹페이퍼를 중심으로'
 draft: false
 slug: "nber-ai-research-2026"
+translationKey: "nber-ai-research-2026"
 ShowToc: true
 TocOpen: false
 cover:
