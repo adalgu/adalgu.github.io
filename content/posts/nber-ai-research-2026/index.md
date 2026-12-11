@@ -2,7 +2,7 @@
 author: Gunn Kim
 date: '2026-11-28'
 title: '2026년 NBER AI 연구 지도'
-summary: '2026년 12월 8일 기준 · NBER 워킹페이퍼를 중심으로'
+summary: '2026년 12월 11일 기준 · NBER 워킹페이퍼를 중심으로'
 draft: false
 slug: "nber-ai-research-2026"
 translationKey: "nber-ai-research-2026"
@@ -18,17 +18,17 @@ tags:
   - ai-trends
 ---
 
-*2026년 12월 8일 기준 · NBER 워킹페이퍼를 중심으로*
+*2026년 12월 11일 기준 · NBER 워킹페이퍼를 중심으로*
 
 올해 NBER에서 읽은 AI 논문을 나란히 놓으면, 경제학자들이 두 가지 일을 동시에 하고 있다는 게 보인다. 노동자와 기업이 AI를 **어디에 쓰고 무엇이 달라지는지** 추적하면서, 자기 연구에서도 AI로 직업별 과업을 조사하고 논문 계산을 다시 돌린다. 생산성이나 일자리에 대한 결론이 한쪽으로 모인 해라기보다, 지금까지 한 숫자로 뭉뚱그렸던 질문을 따로 잴 수 있게 된 해에 가깝다.
 
 # 숫자로 본 2026년
 
-1~12월 편집 목록은 **90편**이다. 11월 28일 기준 목록 86편에 11월 2편과 12월 2편을 추가하고, 워킹페이퍼 번호로 중복을 제거했다. 이 중 **26편은 월별 대표 논문**, **64편은 추가 목록**이다. AI의 경제적 효과와 AI를 쓴 연구가 중심이고, 해석에 필요한 자동화·머신러닝 인접 연구도 포함했다. 이 숫자는 NBER 전체 발행량이 아니다. 특히 12월은 8일까지 확인한 잠정 목록이어서 다른 달과 편수를 그대로 비교할 수 없다.
+1~12월 편집 목록은 **93편**이다. 11월 28일 기준 목록 86편에 10월 1편, 11월 4편, 12월 2편을 추가하고, 워킹페이퍼 번호로 중복을 제거했다. 이 중 **26편은 월별 대표 논문**, **67편은 추가 목록**이다. AI의 경제적 효과와 AI를 쓴 연구가 중심이고, 해석에 필요한 자동화·머신러닝 인접 연구도 포함했다. 이 숫자는 NBER 전체 발행량이 아니다. 특히 12월은 11일까지 확인한 잠정 목록이어서 다른 달과 편수를 그대로 비교할 수 없다.
 
 | 월 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 합계 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
-| 편집 목록 | 8 | 8 | 8 | 8 | 8 | 7 | 9 | 7 | 7 | 7 | 11 | 2 | **90** |
+| 편집 목록 | 8 | 8 | 8 | 8 | 8 | 7 | 9 | 7 | 7 | 8 | 13 | 2 | **93** |
 
 # 2024년과 비교하면 무엇이 달라졌나
 
@@ -292,6 +292,8 @@ tags:
 
 - [HouseholdBench: Evaluating LLMs as Predictors of Household Economic Behavior](https://www.nber.org/papers/w35927) · Jin Huang, Chen Lian, Jonathon Hazell 외 · w35927
 
+- [An LLM Workflow for Functional Form Sensitivity Analysis](https://doi.org/10.3386/w35947) · Isaiah Andrews, Simon C. Essig Aberg, Jesse M. Shapiro · w35947 ([저자 공개 원문](https://economics.mit.edu/sites/default/files/2026-10/Fragility_0.pdf))
+
 - [Training Your Replacement: Worker Incentives and the Pace of Automation](https://www.nber.org/papers/w35950) · Joshua S. Gans, Peter Landry · w35950
 
 ## 11월 플랫폼의 매출과 경제 전체의 병목
@@ -320,7 +322,11 @@ tags:
 
 - [Are Revealed Preferences All You Need for AI Alignment?](https://www.nber.org/papers/w36048) · Joshua S. Gans, Richard T. Holden · w36048
 
+- [Chips & Tokens at the Fault Lines: Two Stacks in One Fragmenting World](https://www.nber.org/papers/w36056) · Fabio Natalucci, Alessandro Rebucci · w36056
+
 - [CFOs Meet LLMs](https://www.nber.org/papers/w36057) · John R. Graham, Campbell R. Harvey, Manish Jha · w36057
+
+- [Algorithms for Predictive Analytics: Communication, Privacy and Weights](https://www.nber.org/papers/w36078) · Weili Ding, Steven F. Lehrer, Tian Xie · w36078
 
 - [The Third Great Transition: From Human-Bound to Autonomous AI-Driven Innovation](https://www.nber.org/papers/w36083) · Oded Galor · w36083
 
