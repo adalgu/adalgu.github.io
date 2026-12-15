@@ -4,7 +4,9 @@ Every call goes through Client.request with a pinned API version, so the engine 
 notion-client 2.x before and after the 2025-09 data-source API. Every list is read to the end
 (has_more / next_cursor) — a page holds 100 children per response.
 """
+import copy
 import os
+import re
 
 NOTION_VERSION = "2022-06-28"
 PAGE_SIZE = 100
@@ -59,19 +61,28 @@ class NotionIO:
                 self._paged(f"databases/{database_id}/query", "POST", body={"filter": filter} if filter else {})]
 
     # users: a page's last_edited_by holds only {object, id}; the engine needs to know bot or person
+    def me(self):
+        """Our own user id (the integration the engine writes with); None when the API will not say."""
+        if self._me is None:
+            try:
+                self._me = self._call("users/me", "GET").get("id") or ""
+            except Exception:  # no user-information capability: ask once, then stop asking
+                self._me = ""
+        return self._me or None
+
     def user_type(self, user_id):
         if user_id not in self._user_types:
             try:
                 self._user_types[user_id] = self._call(f"users/{user_id}", "GET").get("type") or "person"
             except Exception:  # no user-information capability: only our own id is known to be a bot
-                if self._me is None:
-                    self._me = self._call("users/me", "GET").get("id")
-                self._user_types[user_id] = "bot" if user_id == self._me else "person"
+                self._user_types[user_id] = "bot" if user_id == self.me() else "person"
         return self._user_types[user_id]
 
     def _with_editor(self, page):
         editor = page.get("last_edited_by") or {}
-        if editor.get("id") and "type" not in editor:
+        if editor.get("id") and editor["id"] == self.me():
+            editor["type"] = "bot"  # our own write, whatever the API calls the integration's user
+        elif editor.get("id") and "type" not in editor:
             editor["type"] = self.user_type(editor["id"])
         return page
 
@@ -189,6 +200,7 @@ def _request_form(block):
 
 TEXT_ITEM_LIMIT = 2000  # characters in one rich text item
 ARRAY_LIMIT = 100       # rich text items in one array, blocks in one children array
+ABSOLUTE_URL = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.\-]*:")
 
 
 def field_limit_reasons(kind, data):
@@ -204,6 +216,20 @@ def field_limit_reasons(kind, data):
         if any(len(((i.get(i.get("type", "text")) or {}).get("content")) or "") > TEXT_ITEM_LIMIT for i in items):
             reasons.append(f"{kind}:{key} item>{TEXT_ITEM_LIMIT} chars")
     return reasons
+
+
+def link_reasons(kind, data):
+    """A rich text link without a scheme (a site-relative /posts/x/): Notion refuses the whole request with 400
+    Content creation Failed and no reason at all. The engine turns those into absolute URLs before this check; it
+    catches one that got past (a hand-written block, a link inside a table cell)."""
+    arrays = [(key, data.get(key)) for key in ("rich_text", "caption")]
+    arrays += [("cells", cell) for cell in data.get("cells") or []]
+    for key, items in arrays:
+        for item in items or []:
+            link = ((item.get("text") or {}).get("link") or {}).get("url")
+            if link and not ABSOLUTE_URL.match(str(link)):
+                return [f"{kind}:{key} relative link"]
+    return []
 
 
 def restore_reasons(plan):
@@ -227,6 +253,9 @@ CANNOT_CREATE = {"child_page", "child_database", "unsupported", "link_preview", 
 
 
 def _writable_text(items):
+    """Rich text as a create request. An item over 2000 characters is split into items Notion accepts, marks and
+    link kept: an old page's code block can hold the whole block in one item, and without the split such a page
+    could never be put back, so every push to it stopped with 'nothing deleted' (code:rich_text item>2000 chars)."""
     out = []
     for item in items or []:
         kind = item.get("type", "text")
@@ -236,6 +265,13 @@ def _writable_text(items):
         marks = {k: v for k, v in (item.get("annotations") or {}).items() if v and k != "color"}
         if marks:
             piece["annotations"] = marks
+        content = piece[kind].get("content") if kind == "text" else None
+        if content and len(content) > TEXT_ITEM_LIMIT:
+            for at in range(0, len(content), TEXT_ITEM_LIMIT):
+                part = copy.deepcopy(piece)
+                part["text"]["content"] = content[at:at + TEXT_ITEM_LIMIT]
+                out.append(part)
+            continue
         out.append(piece)
     return out
 
