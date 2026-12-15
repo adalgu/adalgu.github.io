@@ -34,7 +34,9 @@ TABLE_SEP = re.compile(r"^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?$")
 
 # ---------- Markdown -> blocks ----------
 
-def rich_text(text):
+def rich_text(text, link_url=None):
+    """Inline Markdown -> Notion rich text. link_url(url) -> the URL Notion gets for a link (Notion refuses a
+    relative one with 400 Content creation Failed); None keeps the URL as the Markdown wrote it."""
     out = []
 
     def push(content, link=None, **marks):
@@ -63,7 +65,7 @@ def rich_text(text):
             out.append({"type": "mention", "mention": {"type": "page", "page": {"id": "-".join(
                 (raw[:8], raw[8:12], raw[12:16], raw[16:20], raw[20:]))}}})
         elif label is not None:
-            push(label, link=url)
+            push(label, link=link_url(url) if link_url else url)
         else:
             push(italic, italic=True)
         pos = match.end()
@@ -72,8 +74,8 @@ def rich_text(text):
     return out
 
 
-def _text_block(kind, text):
-    return {"object": "block", "type": kind, kind: {"rich_text": rich_text(text)}}
+def _text_block(kind, text, link_url=None):
+    return {"object": "block", "type": kind, kind: {"rich_text": rich_text(text, link_url)}}
 
 
 def _chunks(text):
@@ -94,7 +96,7 @@ def table_note(column_header, row_header):
     return f"<!-- notion-table: column_header={str(bool(column_header)).lower()} row_header={str(bool(row_header)).lower()} -->"
 
 
-def table_block(lines, flags=None):
+def table_block(lines, flags=None, link_url=None):
     """Pipe-table lines -> one Notion table block with its table_row children (cells rich text).
     flags = (column_header, row_header) from a notion-table note above the table; without one, a separator row
     means a column header and there is no row header."""
@@ -105,7 +107,7 @@ def table_block(lines, flags=None):
     header, row_header = flags if flags else (separator, False)
     width = max(len(r) for r in rows)
     children = [{"object": "block", "type": "table_row",
-                 "table_row": {"cells": [rich_text(c) for c in row + [""] * (width - len(row))]}} for row in rows]
+                 "table_row": {"cells": [rich_text(c, link_url) for c in row + [""] * (width - len(row))]}} for row in rows]
     return {"object": "block", "type": "table",
             "table": {"table_width": width, "has_column_header": header, "has_row_header": row_header, "children": children}}
 
@@ -119,14 +121,16 @@ def _note_fields(text):
     return dict(re.findall(r"(\w+)=(\S+)", text))
 
 
-def md_to_blocks(markdown, image_url=lambda src: src):
-    """image_url(src) -> absolute https URL Notion can show (bundle files live on the site)."""
+def md_to_blocks(markdown, image_url=lambda src: src, link_url=None):
+    """image_url(src) -> absolute https URL Notion can show (bundle files live on the site).
+    link_url(url) -> absolute URL for a link, so a site-relative link in the post (/posts/x/, #anchor) reaches
+    Notion as a link instead of a 400."""
     blocks, para, lines = [], [], markdown.splitlines()
     table_flags = None
 
     def flush():
         if para:
-            blocks.append(_text_block("paragraph", "\n".join(para)))
+            blocks.append(_text_block("paragraph", "\n".join(para), link_url))
             para.clear()
 
     def nest(block, start):
@@ -149,7 +153,7 @@ def md_to_blocks(markdown, image_url=lambda src: src):
             else:
                 break
         if got:  # deeper indent than two spaces is one level, not a staircase: strip what all child lines share
-            kids = md_to_blocks(textwrap.dedent("\n".join(got)), image_url)
+            kids = md_to_blocks(textwrap.dedent("\n".join(got)), image_url, link_url)
             if kids:
                 block[block["type"]]["children"] = kids
         return j - 1
@@ -195,7 +199,7 @@ def md_to_blocks(markdown, image_url=lambda src: src):
                 columns.append((width, current))
             kids = []
             for width, part in columns:
-                column = {"children": md_to_blocks("\n".join(part), image_url)}
+                column = {"children": md_to_blocks("\n".join(part), image_url, link_url)}
                 if width:
                     column["width_ratio"] = float(width)
                 kids.append({"object": "block", "type": "column", "column": column})
@@ -211,7 +215,7 @@ def md_to_blocks(markdown, image_url=lambda src: src):
                 i += 1
                 quote.append(lines[i].strip()[1:].strip())
             fields = _note_fields(note.group(1))
-            callout = {"rich_text": rich_text("\n".join(quote)), "color": fields.get("color", "default")}
+            callout = {"rich_text": rich_text("\n".join(quote), link_url), "color": fields.get("color", "default")}
             if fields.get("icon"):
                 callout["icon"] = {"type": "emoji", "emoji": fields["icon"]}
             elif fields.get("icon_url"):
@@ -220,7 +224,7 @@ def md_to_blocks(markdown, image_url=lambda src: src):
             i = nest(blocks[-1], i + 1)
         elif m := TODO.fullmatch(stripped):
             flush()
-            block = _text_block("to_do", m.group(2))
+            block = _text_block("to_do", m.group(2), link_url)
             block["to_do"]["checked"] = m.group(1) != " "
             blocks.append(block)
             i = nest(block, i + 1)
@@ -230,11 +234,11 @@ def md_to_blocks(markdown, image_url=lambda src: src):
             while i + 1 < len(lines) and lines[i + 1].strip().startswith("|"):
                 i += 1
                 rows.append(lines[i].strip())
-            blocks.append(table_block(rows, table_flags))
+            blocks.append(table_block(rows, table_flags, link_url))
             table_flags = None
         elif m := re.match(r"(#{1,6})\s+(.*)", stripped):
             flush()
-            blocks.append(_text_block(f"heading_{min(len(m.group(1)), 3)}", m.group(2)))
+            blocks.append(_text_block(f"heading_{min(len(m.group(1)), 3)}", m.group(2), link_url))
         elif re.fullmatch(r"(-{3,}|\*{3,})", stripped):
             flush()
             blocks.append({"object": "block", "type": "divider", "divider": {}})
@@ -247,11 +251,11 @@ def md_to_blocks(markdown, image_url=lambda src: src):
             blocks.append({"object": "block", "type": "image", "image": image})
         elif m := re.match(r"[-*+]\s+(.*)", stripped):
             flush()
-            blocks.append(_text_block("bulleted_list_item", m.group(1)))
+            blocks.append(_text_block("bulleted_list_item", m.group(1), link_url))
             i = nest(blocks[-1], i + 1)
         elif m := re.match(r"\d+[.)]\s+(.*)", stripped):
             flush()
-            blocks.append(_text_block("numbered_list_item", m.group(1)))
+            blocks.append(_text_block("numbered_list_item", m.group(1), link_url))
             i = nest(blocks[-1], i + 1)
         elif stripped.startswith(">"):
             flush()
@@ -259,7 +263,7 @@ def md_to_blocks(markdown, image_url=lambda src: src):
             while i + 1 < len(lines) and lines[i + 1].startswith(">"):
                 i += 1
                 quote.append(lines[i].strip()[1:].strip())
-            blocks.append(_text_block("quote", "\n".join(quote)))
+            blocks.append(_text_block("quote", "\n".join(quote), link_url))
             i = nest(blocks[-1], i + 1)
         else:
             para.append(stripped)
@@ -270,7 +274,7 @@ def md_to_blocks(markdown, image_url=lambda src: src):
 
 # ---------- blocks -> Markdown ----------
 
-def text_of(items):
+def text_of(items, link_src=None):
     out = ""
     for item in items or []:
         content = item.get("plain_text")
@@ -287,13 +291,19 @@ def text_of(items):
             content = f"~~{content}~~"
         link = item.get("href") or ((item.get("text") or {}).get("link") or {}).get("url")
         if link:
-            content = f"[{content}]({link})"
+            content = f"[{content}]({link_src(link) if link_src else link})"
         out += content
     return out
 
 
-def blocks_to_markdown(blocks, children_of=lambda block_id: [], image_src=None):
-    """image_src(block) -> path or URL to write in ![alt](...) (downloads Notion file images)."""
+def blocks_to_markdown(blocks, children_of=lambda block_id: [], image_src=None, link_src=None):
+    """image_src(block) -> path or URL to write in ![alt](...) (downloads Notion file images).
+    link_src(url) -> the link target the repo writes (our own site becomes root-relative again), so a page the
+    engine wrote comes back as the same Markdown."""
+
+    def txt(items):
+        return text_of(items, link_src)
+
     parts = []  # (kind, text)
     number = 0
     for block in blocks:
@@ -301,22 +311,22 @@ def blocks_to_markdown(blocks, children_of=lambda block_id: [], image_src=None):
         data = block.get(kind) or {}
         number = number + 1 if kind == "numbered_list_item" else 0
         if kind == "paragraph":
-            text = text_of(data.get("rich_text"))
+            text = txt(data.get("rich_text"))
             if not text:
                 continue
         elif kind in ("heading_1", "heading_2", "heading_3"):
-            text = "#" * int(kind[-1]) + " " + text_of(data.get("rich_text"))
+            text = "#" * int(kind[-1]) + " " + txt(data.get("rich_text"))
         elif kind == "bulleted_list_item":
-            text = "- " + text_of(data.get("rich_text"))
+            text = "- " + txt(data.get("rich_text"))
         elif kind == "numbered_list_item":
-            text = f"{number}. " + text_of(data.get("rich_text"))
+            text = f"{number}. " + txt(data.get("rich_text"))
         elif kind == "to_do":
-            text = ("- [x] " if data.get("checked") else "- [ ] ") + text_of(data.get("rich_text"))
+            text = ("- [x] " if data.get("checked") else "- [ ] ") + txt(data.get("rich_text"))
         elif kind == "code":
             language = data.get("language") or ""
             text = f"```{'' if language == 'plain text' else language}\n{text_of_plain(data.get('rich_text'))}\n```"
         elif kind == "quote":
-            text = "\n".join("> " + line for line in text_of(data.get("rich_text")).split("\n"))
+            text = "\n".join("> " + line for line in txt(data.get("rich_text")).split("\n"))
         elif kind == "divider":
             text = "---"
         elif kind == "image":
@@ -327,7 +337,7 @@ def blocks_to_markdown(blocks, children_of=lambda block_id: [], image_src=None):
             mark = (f" icon={icon['emoji']}" if icon.get("type") == "emoji" and icon.get("emoji") else
                     f" icon_url={icon['external']['url']}" if icon.get("type") == "external" and (icon.get("external") or {}).get("url") else "")
             note = "<!-- notion-callout:" + mark + f" color={data.get('color') or 'default'} -->"
-            text = note + "\n" + "\n".join("> " + line for line in text_of(data.get("rich_text")).split("\n"))
+            text = note + "\n" + "\n".join("> " + line for line in txt(data.get("rich_text")).split("\n"))
         elif kind == "link_to_page":
             target = data.get("type") or "page_id"
             text = f"<!-- notion-link-to-page: {target}={data.get(target, '')} -->"
@@ -336,20 +346,22 @@ def blocks_to_markdown(blocks, children_of=lambda block_id: [], image_src=None):
             for column in children_of(block["id"]):
                 width = (column.get("column") or {}).get("width_ratio")
                 parts_md.append((f"<!-- notion-column width={width} -->" if width else "<!-- notion-column -->") + "\n\n"
-                                + blocks_to_markdown(children_of(column["id"]), children_of, image_src).rstrip("\n"))
+                                + blocks_to_markdown(children_of(column["id"]), children_of, image_src,
+                                                     link_src).rstrip("\n"))
             text = COLUMNS_OPEN + "\n\n" + "\n\n".join(parts_md) + "\n\n" + COLUMNS_CLOSE
         elif kind == "toggle":
-            inner = blocks_to_markdown(children_of(block["id"]), children_of, image_src) if block.get("has_children") else ""
-            text = f"<details>\n<summary>{text_of(data.get('rich_text'))}</summary>\n\n{inner}\n</details>"
+            inner = (blocks_to_markdown(children_of(block["id"]), children_of, image_src, link_src)
+                     if block.get("has_children") else "")
+            text = f"<details>\n<summary>{txt(data.get('rich_text'))}</summary>\n\n{inner}\n</details>"
         elif kind == "table":
-            text = _table(children_of(block["id"])) if block.get("has_children") else ""
+            text = _table(children_of(block["id"]), txt) if block.get("has_children") else ""
             flags = (bool(data.get("has_column_header")), bool(data.get("has_row_header")))
             if text and flags != (True, False):  # what a plain pipe table means; anything else is kept in a note
                 text = table_note(*flags) + "\n" + text
         else:
             continue
         if block.get("has_children") and kind not in ("toggle", "table", "column_list"):
-            inner = blocks_to_markdown(children_of(block["id"]), children_of, image_src).rstrip("\n")
+            inner = blocks_to_markdown(children_of(block["id"]), children_of, image_src, link_src).rstrip("\n")
             if inner:
                 text += "\n" + "\n".join("  " + line if line else line for line in inner.split("\n"))
         parts.append((kind, text))
@@ -367,10 +379,10 @@ def text_of_plain(items):
                    for i in items or [])
 
 
-def _table(rows):
+def _table(rows, txt):
     lines = []
     for index, row in enumerate(rows):
-        cells = [text_of(cell).replace("|", "\\|") for cell in (row.get("table_row") or {}).get("cells", [])]
+        cells = [txt(cell).replace("|", "\\|") for cell in (row.get("table_row") or {}).get("cells", [])]
         lines.append("| " + " | ".join(cells) + " |")
         if index == 0:
             lines.append("| " + " | ".join("---" for _ in cells) + " |")

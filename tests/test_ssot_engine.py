@@ -904,6 +904,118 @@ class EngineTests(unittest.TestCase):
         self.assertEqual([engine.plain({"type": "rich_text", "rich_text": b["paragraph"]["rich_text"]})
                           for b in self.client.children[page_id]], ["하나", "둘"])
 
+    # ---- 2026-12-15: the three defects the main push hit (exam-vs-work 400, vscode code block, pull overwrite) ----
+    def test_relative_links_reach_notion_absolute_and_come_back_relative(self):
+        # run 49433817148: exam-vs-work line 22 sent /posts/tazza-exam-hall/ to Notion as it was -> 400, no reason
+        body = POST.replace("끝 문단.", "끝 문단. [〈타짜〉](/posts/tazza-exam-hall/) 와 [각주](#note) 와 "
+                                     "[외부](https://example.com/x) 와 [메일](mailto:a@b.c).")
+        self.repo.write("hello", body)
+        self.repo.commit("relative links")
+        self.assertEqual([r.action for r in self.push()], ["create"])
+        page_id = self.page()["id"]
+        links = [item["text"]["link"]["url"] for block in self.client.children[page_id]
+                 for item in (block.get(block["type"]) or {}).get("rich_text") or []
+                 if (item.get("text") or {}).get("link")]
+        self.assertEqual(links[1:4], [f"{SITE}/posts/tazza-exam-hall/", f"{SITE}/posts/hello/#note",
+                                     "https://example.com/x"])  # links[0] is the POST body's own https link
+        self.assertIn("mailto:a@b.c", links)  # a scheme is left alone
+        # and back: the repo keeps the link forms the post wrote (no churn on every pull)
+        self.client.human_edit(page_id, edit_paragraph("끝 문단.", "끝 문단을 노션에서 고침."))
+        self.assertEqual([r.action for r in self.pull()], ["commit"])
+        index = self.repo.index()
+        self.assertIn("[〈타짜〉](/posts/tazza-exam-hall/)", index)
+        self.assertIn("[각주](#note)", index)
+        self.assertIn("[외부](https://example.com/x)", index)
+        self.assertIn("[메일](mailto:a@b.c)", index)
+        self.assertNotIn(SITE, index)
+
+    def test_link_resolvers(self):
+        to_notion = engine.link_to_notion(SITE, "/posts/hello/")
+        self.assertEqual(to_notion("/posts/a/"), f"{SITE}/posts/a/")
+        self.assertEqual(to_notion("#note"), f"{SITE}/posts/hello/#note")
+        self.assertEqual(to_notion("#문제-상황"), f"{SITE}/posts/hello/#%EB%AC%B8%EC%A0%9C-%EC%83%81%ED%99%A9")
+        self.assertEqual(to_notion("other/"), f"{SITE}/posts/hello/other/")
+        self.assertEqual(to_notion("//cdn.example/x"), "https://cdn.example/x")
+        self.assertEqual(to_notion("https://example.com/x"), "https://example.com/x")
+        self.assertEqual(to_notion("mailto:a@b.c"), "mailto:a@b.c")
+        self.assertEqual(to_notion("/posts/한글/"), f"{SITE}/posts/%ED%95%9C%EA%B8%80/")
+        to_repo = engine.link_to_repo(SITE, "/posts/hello/")
+        self.assertEqual(to_repo(f"{SITE}/posts/a/"), "/posts/a/")
+        self.assertEqual(to_repo(f"{SITE}/posts/hello/#%EB%AC%B8%EC%A0%9C"), "#문제")
+        self.assertEqual(to_repo(f"{SITE}/posts/hello/"), "/posts/hello/")
+        self.assertEqual(to_repo("https://example.com/x"), "https://example.com/x")
+        # both ways round trip: what push writes comes back as the same Markdown target (a bare relative path is
+        # the one exception — it resolves under the page, so it comes back as that root-relative path)
+        for src, back in (("/posts/tazza-exam-hall/", "/posts/tazza-exam-hall/"), ("#note", "#note"),
+                          ("#문제-상황과-증상", "#문제-상황과-증상"), ("other/", "/posts/hello/other/")):
+            with self.subTest(src=src):
+                self.assertEqual(to_repo(to_notion(src)), back)
+
+    def test_relative_link_is_caught_before_the_delete(self):
+        block = {"object": "block", "type": "paragraph",
+                 "paragraph": {"rich_text": [{"type": "text", "text": {"content": "x", "link": {"url": "/posts/a/"}}}]}}
+        self.assertEqual(engine.invalid_reasons([block]), ["paragraph:rich_text relative link"])
+        table = {"object": "block", "type": "table", "table": {"table_width": 1, "has_column_header": False,
+                                                                 "has_row_header": False, "children": [
+            {"object": "block", "type": "table_row", "table_row": {"cells": [[{"type": "text", "text": {
+                "content": "x", "link": {"url": "posts/a/"}}}]]}}]}}
+        self.assertEqual(engine.invalid_reasons([table]), ["table_row:cells relative link"])
+        self.assertEqual(engine.invalid_reasons(md_to_blocks("[a](/posts/a/) 끝", link_url=engine.link_to_notion(SITE, "/posts/hello/"))), [])
+
+    LONG_CODE = "\n".join(f"line {n} " + "x" * 60 for n in range(40))  # ~2400 chars, one Notion code block
+
+    def test_code_block_over_2000_chars_is_split_for_notion(self):
+        blocks = md_to_blocks(f"```bash\n{self.LONG_CODE}\n```\n")
+        items = blocks[0]["code"]["rich_text"]
+        self.assertEqual(len(items), 2)
+        self.assertTrue(all(len(item["text"]["content"]) <= 2000 for item in items))
+        self.assertEqual("".join(item["text"]["content"] for item in items), self.LONG_CODE)
+        self.assertEqual(engine.invalid_reasons(blocks), [])
+        # Notion -> Markdown puts the fence back together (no churn, nothing lost)
+        client = FakeClient()
+        client.pages["p"] = {"id": "p"}
+        client._store_blocks("p", blocks)
+        self.assertEqual(blocks_to_markdown(client.children["p"], client.children.get), f"```bash\n{self.LONG_CODE}\n```\n")
+
+    def test_an_old_code_block_in_one_long_item_can_still_be_replaced(self):
+        # run 49435037074: the page's own body (old importer) held one 2411-character code item, so the restore
+        # check refused the write ('code:rich_text item>2000 chars') and the post never reached Notion
+        old = [{"type": "code", "code": {"rich_text": rich(self.LONG_CODE), "language": "bash"}}]
+        page_id = self._page_with(lambda pid: self.client._store_blocks(pid, old))
+        self.repo.write("hello", POST.replace("끝 문단.", "끝 문단.\n\n```bash\n" + self.LONG_CODE + "\n```"))
+        self.assertEqual([r.action for r in self.push()], ["write"])  # was: RuntimeError, nothing deleted
+        code = [b for b in self.client.children[page_id] if b["type"] == "code" and b["code"]["language"] == "bash"]
+        self.assertEqual(len(code), 1)
+        self.assertTrue(all(len(i["plain_text"]) <= 2000 for i in code[0]["code"]["rich_text"]))
+        self.assertEqual("".join(i["plain_text"] for i in code[0]["code"]["rich_text"]), self.LONG_CODE)
+        self.assertTrue(engine.sync_state(self.client.pages[page_id])[0].startswith("sha256:"))  # sync finished
+
+    def test_pull_does_not_commit_a_page_the_engine_just_wrote(self):
+        # run 49437329561: a created page's last editor did not read as our bot, its edit was in the sync minute,
+        # and the rendered text differed from the repo — the plan was 'commit' on 11 published posts
+        self.push()
+        page_id = self.page()["id"]
+        page = self.client.pages[page_id]
+        page["last_edited_by"] = {"object": "user", "id": "u-author"}  # asked through the users API: a person
+        self.client.children[page_id][-1]["paragraph"]["rich_text"][0]["plain_text"] += " (Notion 렌더 차이)"
+        _, synced = engine.sync_state(page)
+        page["last_edited_time"] = synced.strftime("%Y-%m-%dT%H:%M:00.000Z")  # same minute as the SyncHash stamp
+        self.assertEqual([r.action for r in self.pull()], ["unchanged"])
+        self.assertNotIn("Notion 렌더 차이", self.repo.index())
+        self.assertEqual(len(self.repo.remote_log()), 1)  # nothing committed, nothing deployed
+        # a person editing a minute later still comes back
+        page["last_edited_time"] = (synced + timedelta(minutes=1)).strftime("%Y-%m-%dT%H:%M:00.000Z")
+        self.assertEqual([r.action for r in self.pull()], ["commit"])
+        self.assertIn("Notion 렌더 차이", self.repo.index())
+
+    def test_our_own_user_is_a_bot_even_when_the_api_calls_it_a_person(self):
+        self.push()
+        page = self.page()
+        page["last_edited_by"] = {"object": "user", "id": "u-bot", "type": "person"}
+        page["last_edited_time"] = (engine.sync_state(page)[1] + timedelta(minutes=5)).strftime("%Y-%m-%dT%H:%M:00.000Z")
+        self.assertEqual([r.action for r in self.pull()], ["bot"])
+        self.assertEqual(len(self.repo.remote_log()), 1)
+
     def test_cli_needs_https_site_and_database(self):
         env = {k: v for k, v in os.environ.items() if k not in ("NOTION_DATABASE_ID_POSTS", "SSOT_SITE")}
         with unittest.mock.patch.dict(os.environ, env, clear=True):

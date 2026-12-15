@@ -9,10 +9,10 @@ import tempfile
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import quote, urlparse
+from urllib.parse import quote, unquote, urljoin, urlparse
 
 from .bundle import all_bundles, content_hash, file_hashes, read_bundle, render_index
-from .notion_io import field_limit_reasons
+from .notion_io import field_limit_reasons, link_reasons
 from .markdown import md_to_blocks, blocks_to_markdown, rich_text, text_of_plain
 
 SYNC_PROP = "SyncHash"   # rich_text: "<sha256:…> <ISO time>" — the bundle hash both sides last agreed on
@@ -59,15 +59,19 @@ def sync_value(hash_, moment):
 
 
 def human_edit_since_sync(page):
-    """Edited by a person after the last sync. Notion rounds last_edited_time down to the minute, so an edit in
-    the same minute as the sync counts too — the content hash then decides whether anything changed."""
+    """Edited by a person after the last sync — the one question pull answers before it may overwrite the repo.
+    Notion rounds last_edited_time down to the minute and every engine write ends with the SyncHash stamp, so a
+    page whose last edit is in the same minute as that stamp (or earlier) carries only our own write: what a
+    person did later is always a later minute. The old '>=' counted our own stamp as a person's edit, and pull then
+    planned to commit 11 pages the engine had just created (2026-12-15, run 49437329561) — the rendered Notion
+    text of a page we wrote is not always the repo text, so those commits would have replaced published posts."""
     if (page.get("last_edited_by") or {}).get("type") == "bot":
         return False  # every engine write ends with a bot as last editor: never pull our own writes
     _, synced = sync_state(page)
     edited = parse_time(page.get("last_edited_time"))
     if synced is None or edited is None:
         return False
-    return edited >= synced.replace(second=0)
+    return edited.replace(second=0, microsecond=0) > synced.replace(second=0, microsecond=0)
 
 
 def bundle_url(site, slug, src, path=None):
@@ -85,6 +89,49 @@ def page_path(bundle):
     """Public path of a bundle's page: front matter url if set, else /posts/<folder>/."""
     url = bundle.meta.get("url") if isinstance(bundle.meta, dict) else None
     return str(url) if url else f"/posts/{bundle.slug}/"
+
+
+def _page_base(site, path):
+    return f"{site.rstrip('/')}/{(path or '/').strip('/')}/"
+
+
+def link_to_notion(site, path):
+    """A link target in a post body -> the absolute URL Notion gets. Notion refuses a relative link with 400
+    Content creation Failed (exam-vs-work: [〈타짜〉…](/posts/tazza-exam-hall/)), so a site-relative link resolves
+    on the site, a fragment stays on the page itself, and //host becomes https://host. A target that already has a
+    scheme (https:, mailto:, tel:, …) is left alone."""
+    base = _page_base(site, path)
+
+    def resolve(src):
+        src = str(src or "").strip()
+        if not src or re.match(r"^[a-zA-Z][a-zA-Z0-9+.\-]*:", src):
+            return src
+        if src.startswith("//"):
+            return "https:" + src
+        url = urljoin(base, src)
+        parts = urlparse(url)
+        return parts._replace(path=quote(parts.path, safe="/%"),
+                              fragment=quote(unquote(parts.fragment), safe="%/=")).geturl()
+    return resolve
+
+
+def link_to_repo(site, path):
+    """The inverse, for pull: a Notion link that points at our own site becomes the root-relative target the post
+    wrote (/posts/x/), and a link on the page itself keeps just its fragment (#anchor). Anything else stays."""
+    base = f"{site.rstrip('/')}/"
+    page = "/" + (path or "/").strip("/") + "/"
+
+    def restore(url):
+        url = str(url or "")
+        if not url.startswith(base):
+            return url
+        rest = url[len(base) - 1:]  # keep the leading slash
+        if rest == page:
+            return rest
+        if rest.startswith(page + "#"):
+            return "#" + unquote(rest[len(page) + 1:])
+        return rest
+    return restore
 
 
 def as_list(value):
@@ -257,6 +304,7 @@ def invalid_reasons(blocks, depth=0):
         data = block.get(kind) or {}
         kids = data.get("children") or []
         reasons += field_limit_reasons(kind, data)  # rich_text, caption and table cells: items and characters
+        reasons += link_reasons(kind, data)  # a relative link: Notion answers 400 with no reason
         if kind == "column" and not kids:
             reasons.append("empty column")
         if kind == "column_list" and len(kids) < 2:
@@ -300,7 +348,8 @@ def push(io, database_id, repo, slugs, site, now=utcnow, only=(), dry_run=False,
                 # never overwrite a Notion edit that has not come back yet: pull turns it into a commit or a PR
                 results.append(say("push", Result(slug, "skip", "Notion edit not in the repo yet — pull brings it back first")))
                 continue
-        blocks = md_to_blocks(bundle.body, image_url=lambda src: bundle_url(site, slug, src, page_path(bundle)))
+        blocks = md_to_blocks(bundle.body, image_url=lambda src: bundle_url(site, slug, src, page_path(bundle)),
+                              link_url=link_to_notion(site, page_path(bundle)))
         if page is not None:
             lost = lossy_kinds(notion_kind_counts(io, page["id"]), block_kind_counts(blocks))
             if lost:  # dry_run says the same; kinds first, then structure keys (@depth:parent>kind)
@@ -405,7 +454,8 @@ def render_page(io, page, bundle, site, fetch):
             return name
         return url[len(prefix):] if url.startswith(prefix) else url
 
-    body = blocks_to_markdown(io.children(page["id"]), io.children, image_src)
+    body = blocks_to_markdown(io.children(page["id"]), io.children, image_src,
+                              link_src=link_to_repo(site, page_path(bundle)))
     props = page.get("properties") or {}
     meta = dict(bundle.meta)
     cover = page_cover_back(page.get("cover"), prefix, fetch, files)

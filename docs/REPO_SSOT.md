@@ -15,10 +15,17 @@ local ──git push──▶ GitHub repo (SSOT) ──push job──▶ Notion 
   properties (Name, Slug, Date, Description, Tags, Category, isPublished = not draft, Source = hugo,
   skipRendering = on) and the whole body. Bundle images appear in Notion as `https://<site>/posts/<slug>/<file>`.
   The front matter `cover.image` becomes the page cover.
+  - A link the post writes site-relative reaches Notion as an absolute URL: `/posts/x/` becomes
+    `https://<site>/posts/x/`, a bare fragment `#note` becomes the page's own URL plus the fragment, `other/`
+    resolves under the page. Notion refuses a relative link with `400 Content creation Failed`, and the response
+    carries no reason at all, so the conversion happens here instead of in the API.
+  - Text that would be one rich text item over 2000 characters (a long fenced code block, say) goes up as several
+    items: Notion refuses the whole append otherwise, and the post never reaches its page.
 - **pull** (`python -m src.ssot pull`): for every repo page edited by a person after its last sync, render the
   body back to Markdown. Notion *file* images are downloaded into the bundle (their URLs expire in an hour).
   External images that point back at the bundle become relative paths again. Title, Description and Tags
-  come back too; other front matter stays byte for byte.
+  come back too; other front matter stays byte for byte. A link that points at the site becomes root-relative
+  again (`/posts/x/`), and a link on the page itself keeps just its fragment (`#note`).
   - The page cover comes back too. A Notion *file* cover is downloaded as `cover-<content sha8>.<ext>`, so the
     same picture always gets the same name. Our own bundle URL maps back to the bundle file. Any other https
     cover is kept as its URL: Hugo takes an absolute cover, and pull never fetches third-party pictures.
@@ -37,13 +44,19 @@ local ──git push──▶ GitHub repo (SSOT) ──push job──▶ Notion 
 |---|---|---|
 | `SyncHash` property: `sha256:<bundle hash> <UTC time>` | written last by every push and pull | push skips a page whose hash already matches. A pulled edit is not pushed back. |
 | last editor is a bot ⇒ skip | `human_edit_since_sync` | every engine write ends with the integration as last editor, so pull never reads our own writes |
+| the page's last edit is in the same minute as the `SyncHash` stamp, or earlier ⇒ skip | `human_edit_since_sync` | the stamp is the engine's own last write, so a page edited in that minute carries only our write. Notion rounds `last_edited_time` down to the minute; a person editing later is always a later minute |
 | push never overwrites an unsynced Notion edit: open `sync/notion-<slug>-*` PR, or a person edit whose `Notion-Edit` trailer is not in the bundle's history yet ⇒ push `skip` | `push` | Notion keeps the person's edit while its conflict PR is open. Opening the PR never touches SyncHash. |
 | deterministic PR branch name; branch already on the remote ⇒ pull `skip`; trailer already merged ⇒ pull `skip` | `plan_pull` | the same Notion edit never opens a second PR, even after the merged branch is deleted |
 | Notion page found by `notion_id` (front matter), then by `Slug`; two pages with one slug ⇒ stop | `find_page` | the same post never gets two pages |
 | commit and git push first, SyncHash after | `apply_pull` | a failed git push leaves Notion "not synced", so the edit is retried and never lost |
 
-Notion rounds `last_edited_time` down to the minute. An edit in the same minute as a sync still counts as a
-change, and the content hash then decides whether there is anything to bring back.
+Notion rounds `last_edited_time` down to the minute. A page whose last edit is in the same minute as its
+`SyncHash` stamp (or earlier) is treated as the engine's own write, not a person's: the stamp is the last call a
+push makes, so a person's later edit always lands in a later minute. Without that rule a pull run planned to
+commit 11 pages the engine had just created (2026-12-15): their last editor did not read as our bot, and the
+rendered Notion text of a page we wrote is not always the repo text (tables, shortcodes), so those commits would
+have replaced published posts. The window this leaves is a person editing in the very minute a sync finishes:
+that edit waits until the page is touched again.
 
 Known limits:
 - Another integration (a Notion automation, another bot) editing a page after a person hides that person's
@@ -55,6 +68,9 @@ Known limits:
 - Round trip covers paragraphs (line breaks kept), `#`–`###` headings, `-`/`1.` lists, fenced code,
   quotes, `---`, `![alt](src)` images, and `**bold** *italic* ~~strike~~ \`code\` [links](url)`.
   Deeper headings, nested lists and Markdown tables come back flattened.
+- A link with a scheme (`https:`, `mailto:`, `tel:`) is left exactly as written. A bare relative path (`other/`)
+  is the one target that does not come back unchanged: it resolves under the page, so it returns as
+  `/posts/<slug>/other/`.
 
 **Test hook**: agents edit Notion through the same integration the engine uses, so their edits count as bot
 edits and are skipped. `pull --page-id <one test page> --assume-person-edit` (workflow_dispatch input
@@ -67,9 +83,12 @@ would write.
 - Structure is compared as well: each block's depth and the kind of its parent.
 - If anything would drop, the page is skipped (`lossy …`).
 - A body the API would refuse is skipped before anything is deleted (`invalid …`): nesting deeper than two levels
-  in one request, an empty column, a column list with one column, more than 100 items in one array.
-- The old body is read and kept in memory first. If adding the new body still fails, whatever was added is
-  removed and the old body is put back. A Notion-hosted file comes back as a link to its signed URL.
+  in one request, an empty column, a column list with one column, more than 100 items in one array, a rich text
+  link that is not absolute.
+- The old body is read and kept in memory first. A rich text item over 2000 characters in it (an old page's code
+  block) is split into items Notion accepts when it has to be put back, so such a page can still be written at
+  all. If adding the new body still fails, whatever was added is removed and the old body is put back. A
+  Notion-hosted file comes back as a link to its signed URL.
 
 ## Setup
 
