@@ -45,6 +45,7 @@ local ──git push──▶ GitHub repo (SSOT) ──push job──▶ Notion 
 | `SyncHash` property: `sha256:<bundle hash> <UTC time>` | written last by every push and pull | push skips a page whose hash already matches. A pulled edit is not pushed back. |
 | last editor is a bot ⇒ skip | `human_edit_since_sync` | every engine write ends with the integration as last editor, so pull never reads our own writes |
 | the page's last edit is in the same minute as the `SyncHash` stamp, or earlier ⇒ skip | `human_edit_since_sync` | the stamp is the engine's own last write, so a page edited in that minute carries only our write. Notion rounds `last_edited_time` down to the minute; a person editing later is always a later minute |
+| the page renders to exactly what push would write for the repo copy ⇒ `none`, and the repo hash is stamped as agreed | `plan_pull` / `engine_markdown` | nothing a person typed is waiting, even when the clock or the editor says otherwise (a Notion automation, an integration that reads back as a person). Both sides go through the same md → blocks → md renderer, so the loss of a page we wrote cancels out instead of looking like an edit |
 | push never overwrites an unsynced Notion edit: open `sync/notion-<slug>-*` PR, or a person edit whose `Notion-Edit` trailer is not in the bundle's history yet ⇒ push `skip` | `push` | Notion keeps the person's edit while its conflict PR is open. Opening the PR never touches SyncHash. |
 | deterministic PR branch name; branch already on the remote ⇒ pull `skip`; trailer already merged ⇒ pull `skip` | `plan_pull` | the same Notion edit never opens a second PR, even after the merged branch is deleted |
 | Notion page found by `notion_id` (front matter), then by `Slug`; two pages with one slug ⇒ stop | `find_page` | the same post never gets two pages |
@@ -57,6 +58,11 @@ commit 11 pages the engine had just created (2026-12-15): their last editor did 
 rendered Notion text of a page we wrote is not always the repo text (tables, shortcodes), so those commits would
 have replaced published posts. The window this leaves is a person editing in the very minute a sync finishes:
 that edit waits until the page is touched again.
+
+A second guard does not look at the clock at all: when the page renders to exactly what push writes for the repo
+copy, there is nothing to bring back, and the repo hash is stamped as the agreed version so push leaves the page
+alone. That covers a Notion automation, or an integration whose writes read back as a person, moving
+`last_edited_time` without changing what the post says.
 
 Known limits:
 - Another integration (a Notion automation, another bot) editing a page after a person hides that person's

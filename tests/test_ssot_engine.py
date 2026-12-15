@@ -1016,6 +1016,28 @@ class EngineTests(unittest.TestCase):
         self.assertEqual([r.action for r in self.pull()], ["bot"])
         self.assertEqual(len(self.repo.remote_log()), 1)
 
+    def test_pull_skips_a_page_that_holds_exactly_the_engines_own_render(self):
+        # the clock and the editor can both point at 'a person' while the body is still only our write (a Notion
+        # automation, an integration that reads back as a person). The body is the fact that settles it.
+        self.push()
+        page = self.page()
+        _, synced = engine.sync_state(page)
+        page["last_edited_by"] = {"object": "user", "id": "u-automation"}
+        page["last_edited_time"] = (synced + timedelta(minutes=10)).strftime("%Y-%m-%dT%H:%M:00.000Z")
+        results, changes = engine.plan_pull(self.io, DB, self.repo.path, SITE, fetch=self.fail_fetch)
+        self.assertEqual([(r.slug, r.action) for r in results], [("hello", "none")])
+        engine.apply_pull(self.io, self.repo.path, changes, "main", now=self.client.now)
+        self.assertEqual(len(self.repo.remote_log()), 1)  # nothing committed, nothing deployed
+        self.assertIn('title: "시험 글"', self.repo.index())
+        self.assertEqual([r.action for r in self.push()], ["same"])  # the repo copy is what both sides agreed on
+        # a property a person changed is still a person's: it comes back as a commit
+        page = self.page()
+        page["properties"]["Name"]["title"][0]["plain_text"] = "노션에서 바꾼 제목"
+        page["last_edited_by"] = {"object": "user", "id": "u-author"}
+        page["last_edited_time"] = (engine.sync_state(page)[1] + timedelta(minutes=11)).strftime("%Y-%m-%dT%H:%M:00.000Z")
+        self.assertEqual([r.action for r in self.pull()], ["commit"])
+        self.assertIn("노션에서 바꾼 제목", self.repo.index())
+
     def test_cli_needs_https_site_and_database(self):
         env = {k: v for k, v in os.environ.items() if k not in ("NOTION_DATABASE_ID_POSTS", "SSOT_SITE")}
         with unittest.mock.patch.dict(os.environ, env, clear=True):

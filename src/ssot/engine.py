@@ -437,6 +437,33 @@ def page_cover_back(cover, prefix, fetch, files):
     return (url, False) if url.startswith("https://") else None
 
 
+def engine_markdown(bundle, site):
+    """The repo copy rendered the way pull renders Notion (Markdown -> blocks -> Markdown). Both sides pass through
+    the same renderer, so when this equals what the page renders, Notion holds exactly the engine's own write and
+    nothing a person typed is waiting to come back — a fact that does not depend on last_edited_by or a clock."""
+    path = page_path(bundle)
+    prefix = bundle_url(site, bundle.slug, "", path)
+    blocks = md_to_blocks(bundle.body, image_url=lambda src: bundle_url(site, bundle.slug, src, path),
+                          link_url=link_to_notion(site, path))
+    index = {}  # blocks built from Markdown keep their children inside the block; the renderer asks by id
+
+    def register(items):
+        for block in items:
+            block.setdefault("id", f"m{len(index)}")
+            index[block["id"]] = (block.get(block["type"]) or {}).get("children") or []
+            if index[block["id"]]:
+                block["has_children"] = True  # Notion sets this on a block that holds children; tables and columns need it
+            register(index[block["id"]])
+    register(blocks)
+
+    def image_src(block):
+        data = block.get("image") or {}
+        url = (data.get(data.get("type")) or {}).get("url", "")
+        return url[len(prefix):] if url.startswith(prefix) else url
+
+    return blocks_to_markdown(blocks, index.get, image_src, link_src=link_to_repo(site, path))
+
+
 def render_page(io, page, bundle, site, fetch):
     """-> (meta, body, new files). Notion file images are downloaded into the bundle (their URLs expire in an
     hour); external images that point at this bundle on the site go back to bundle-relative paths."""
@@ -536,6 +563,16 @@ def plan_pull(io, database_id, repo, site, page_ids=(), only=(), fetch=download,
             agreed = bundle.hash if new_hash == bundle.hash else synced_hash
             results.append(Result(slug, "none", "Notion touched, content same"))
             changes.append(Change(slug, page, "none", "", {}, agreed, synced_hash, page.get("last_edited_time", "")))
+            continue
+        if body == engine_markdown(bundle, site) and meta == bundle.meta:
+            # Notion holds exactly what push writes for this repo copy: a same-minute stamp, a Notion automation or
+            # an integration that reads back as a person moved last_edited_time, but nothing a person typed is
+            # waiting. Committing the inverse render would replace the post with a lossier copy of itself
+            # (2026-12-15: 11 pages). The repo copy is the version both sides agree on, so stamp its hash: push then
+            # leaves the page alone instead of rewriting it every run.
+            results.append(Result(slug, "none", "Notion body is the engine's own render of the repo copy"))
+            changes.append(Change(slug, page, "none", "", {}, bundle.hash, synced_hash,
+                                  page.get("last_edited_time", "")))
             continue
         mode = "commit" if bundle.hash == synced_hash else "pr"
         changes.append(Change(slug, page, mode, render_index(bundle, meta, body), files, new_hash, synced_hash,
