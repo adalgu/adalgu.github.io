@@ -1,6 +1,6 @@
 ---
 title: "Mapping NBER's AI Research in 2026"
-summary: "As of November 28, 2026 · based on NBER working papers"
+summary: "As of December 15, 2026 · based on NBER working papers"
 draft: false
 translationKey: "nber-ai-research-2026"
 url: "/en/posts/nber-ai-research-2026/"
@@ -19,17 +19,17 @@ tags:
   - ai-trends
 ---
 
-*As of November 28, 2026 · based on NBER working papers*
+*As of December 15, 2026 · based on NBER working papers*
 
 Put this year's NBER papers on AI side by side and you can see economists doing two things at once. They track **where workers and firms use AI and what changes as a result**, and in their own research they use AI to survey occupational tasks and to rerun the calculations behind published papers. It was less a year in which conclusions about productivity or jobs converged on one side than a year in which questions once lumped into a single number could finally be measured separately.
 
 # 2026 in Numbers
 
-The edited list for January–November has **86 papers**. I combined the 82 I had already collected with 4 more I confirmed, and removed duplicates by working-paper number. Of these, **24 are featured papers of the month** and **62 are on the additional list**. The focus is on the economic effects of AI and on research that uses AI, with adjacent work on automation and machine learning included where it helps interpretation. This is not a classified count of everything NBER published. So the month-to-month differences below cannot be read as evidence that AI research grew or shrank, and December is not yet included.
+The edited list for January–December has **96 papers**. I added 1 paper from October, 4 from November and 5 from December to the 86-paper list as of November 28, and removed duplicates by working-paper number. Of these, **28 are featured papers of the month** and **68 are on the additional list**. The focus is on the economic effects of AI and on research that uses AI, with adjacent work on automation and machine learning included where it helps interpretation. The December 15 update added two featured papers from the December 10 release (w36136 and w36146) and one additional paper (w36129). This is not a classified count of everything NBER published. So the month-to-month differences below cannot be read as evidence that AI research grew or shrank, and December is a mid-month count as of December 15.
 
-| Month | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Total |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Edited list | 8 | 8 | 8 | 8 | 8 | 7 | 9 | 7 | 7 | 7 | 9 | **86** |
+| Month | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
+| Edited list | 8 | 8 | 8 | 8 | 8 | 7 | 9 | 7 | 7 | 8 | 13 | 5 | **96** |
 
 # What Changed Compared with 2024
 
@@ -293,6 +293,8 @@ For featured papers I chose the two or three that best show the month's research
 
 - [HouseholdBench: Evaluating LLMs as Predictors of Household Economic Behavior](https://www.nber.org/papers/w35927) · Jin Huang, Chen Lian, Jonathon Hazell et al. · w35927
 
+- [An LLM Workflow for Functional Form Sensitivity Analysis](https://doi.org/10.3386/w35947) · Isaiah Andrews, Simon C. Essig Aberg, Jesse M. Shapiro · w35947 ([author's public version](https://economics.mit.edu/sites/default/files/2026-10/Fragility_0.pdf))
+
 - [Training Your Replacement: Worker Incentives and the Pace of Automation](https://www.nber.org/papers/w35950) · Joshua S. Gans, Peter Landry · w35950
 
 ## November: Platform Sales and the Bottlenecks of the Whole Economy
@@ -321,7 +323,41 @@ For featured papers I chose the two or three that best show the month's research
 
 - [Are Revealed Preferences All You Need for AI Alignment?](https://www.nber.org/papers/w36048) · Joshua S. Gans, Richard T. Holden · w36048
 
+- [Chips & Tokens at the Fault Lines: Two Stacks in One Fragmenting World](https://www.nber.org/papers/w36056) · Fabio Natalucci, Alessandro Rebucci · w36056
+
 - [CFOs Meet LLMs](https://www.nber.org/papers/w36057) · John R. Graham, Campbell R. Harvey, Manish Jha · w36057
+
+- [Algorithms for Predictive Analytics: Communication, Privacy and Weights](https://www.nber.org/papers/w36078) · Weili Ding, Steven F. Lehrer, Tian Xie · w36078
+
+- [The Third Great Transition: From Human-Bound to Autonomous AI-Driven Innovation](https://www.nber.org/papers/w36083) · Oded Galor · w36083
+
+- [What Would Jeeves Do? Inflation Expectations, AI Advice, and Household Spending](https://www.nber.org/papers/w36084) · Yuriy Gorodnichenko, Philipp Heil · w36084
+
+**Reading them together: if AI accelerates innovation, does the whole economy speed up?** Galor presents a dynamic model in which, if AI crosses the threshold of creating new technology without human help, the slow productivity trend so far could turn into far faster growth. He does not confirm such a transition in current productivity statistics, nor does he estimate when the threshold might be reached. Jones and Tonetti, above, argue that the tasks left to labor can become the bottleneck for growth. Read side by side, the issue is not only how smart AI becomes. **Is the speed at which AI creates new knowledge the same as the speed at which firms put that knowledge into production?** The assumptions that separate the two studies are worth telling apart.
+
+## December: Household Models That Use AI, and Workers Who Anticipate It
+
+**[Structural Macroeconomics with AI Agents](https://www.nber.org/papers/w36089)** · Antonio Coppola, Andreas Schaab · w36089
+
+**Research tools · structural model and simulation.** In a consumption–saving model, replaced only the household decision rules with a pretrained language model. Once fitted, it reproduced consumption patterns it was not fitted on — such as spending dropping sharply when unemployment benefits end — better than a standard rational-expectations model. The result is a particular model matching past patterns, not a test of how real households would respond to a new social insurance policy.
+
+**[Unafraid and Underpaid: Occupational Choice When Workers Disagree About AI](https://www.nber.org/papers/w36094)** · Joshua S. Gans, Peter Landry · w36094
+
+**Labor · theory of occupational choice.** A model in which, when workers differ in how soon they expect AI to automate their occupation, the most optimistic ones can crowd into the occupations with the most exposure. That who takes which job can shift before the technology arrives is the interesting part. This is not a paper measuring how far actual wages fell or whether hiring declined.
+
+### Update: December 15
+
+**[A Theory of Partial Automation: Will Jobs be Commoditized or Winner-Take-All?](https://www.nber.org/papers/w36136)** · Tianyu Fan, Pascual Restrepo · w36136
+
+**Labor · theory and task measurement.** Builds a theory in which, when only part of a job can be automated, who gains depends not on how much of the job is automated but on **which components** are. Automating core components, where the return to job-specific skill is steepest, brings commoditization as wages compress and top incumbents lose; automating peripheral components brings winner-takes-all as wages disperse and top incumbents gain. Measuring the coreness and automation exposure of O*NET tasks with LLMs, the authors find support for the theory in 1980–2020 and then forecast AI's effects. It is a framework validated on past automation with forecasts attached, not a measure of realized AI wage effects.
+
+**[The Effects of Teacher-Facing Generative AI: National K-12 Evidence](https://www.nber.org/papers/w36146)** · Christopher Campos, Eric Chyn, Ryan Lee, John Singleton · w36146
+
+**Education · procurement records and staggered difference-in-differences.** Links newly collected records of teacher-facing generative AI platform purchases in 5,076 districts and 28,313 schools across 36 states to school-level achievement, and estimates effects from the timing of adoption. Two years after adoption, math and English language arts achievement rose **0.066 standard deviations**, and **0.136 standard deviations** in middle schools. The gains were larger where principals reported more differentiated or small-group instruction and more AI-related training and professional development, not merely time saved, and they are large relative to annual license costs of a few dollars per student. Because the design starts from a district purchase, it does not separate how much individual teachers actually used the tools.
+
+**Other papers worth a look**
+
+- [Forecast Information: A Practitioner’s Guide to Incorporating AI Predictions Into Empirical Measurement](https://www.nber.org/papers/w36129) · Ryan E. Kessler, Dmitry Taubinsky · w36129 ([author's public version](https://arxiv.org/pdf/2612.02894))
 
 # Scope of the Count and How to Read It
 
