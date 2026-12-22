@@ -362,7 +362,7 @@ tags:
 
 **[Artificial Intelligence and the Brave New World in Finance](https://www.nber.org/papers/w36164)** · Markus K. Brunnermeier · w36164
 
-**금융 · 개념과 정책.** 경제학은 사람들이 아는 것이 달라도 공통의 이해 위에서 세계를 서로에게 설명할 수 있다고 전제하는데, 에이전틱 AI의 도입은 이 신뢰의 배열을 흔드는 질적으로 다른 혁신이라고 본다. AI 에이전트가 인간의 사고와 반응을 학습할 수 있는 반면 인간은 에이전트의 행동을 해석하거나 안정적으로 예측하지 못하는 **비대칭적 이해(asymmetric understanding)**가 생기고, 이는 가격 신호에서 정보를 읽기 어렵게 만들고 중앙은행을 시장과 소통할 때 전략적 불리함에 놓이게 한다. 이에 대비해 인간의 대체 수단을 남기는 분리된 시장(segmented markets), 더 단순하고 견고한 중앙은행 규칙, 전략적 모호성 축소를 제안한다. 모형이나 실증 추정이 아니라 논증 중심의 정책 에세이다.
+**금융 · 개념과 정책.** 경제학은 사람들이 아는 것이 달라도 공통의 이해 위에서 세계를 서로에게 설명할 수 있다고 전제하는데, 에이전틱 AI의 도입은 이 신뢰의 배열을 흔드는 질적으로 다른 혁신이라고 본다. AI 에이전트가 인간의 사고와 반응을 학습할 수 있는 반면 인간은 에이전트의 행동을 해석하거나 안정적으로 예측하지 못하는 **비대칭적 이해**(asymmetric understanding)가 생기고, 이는 가격 신호에서 정보를 읽기 어렵게 만들고 중앙은행을 시장과 소통할 때 전략적 불리함에 놓이게 한다. 이에 대비해 인간의 대체 수단을 남기는 분리된 시장(segmented markets), 더 단순하고 견고한 중앙은행 규칙, 전략적 모호성 축소를 제안한다. 모형이나 실증 추정이 아니라 논증 중심의 정책 에세이다.
 
 **[Where the Young Learn: AI and the Pipeline of Experts](https://www.nber.org/papers/w36166)** · Fernando E. Alvarez, Francisco J. Buera, Nicholas Trachter · w36166
 
