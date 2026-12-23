@@ -1,6 +1,6 @@
 ---
 title: "Mapping NBER's AI Research in 2026"
-summary: "As of December 22, 2026 · based on NBER working papers"
+summary: "As of December 23, 2026 · based on NBER working papers"
 draft: false
 translationKey: "nber-ai-research-2026"
 url: "/en/posts/nber-ai-research-2026/"
@@ -19,17 +19,17 @@ tags:
   - ai-trends
 ---
 
-*As of December 22, 2026 · based on NBER working papers*
+*As of December 23, 2026 · based on NBER working papers*
 
 Put this year's NBER papers on AI side by side and you can see economists doing two things at once. They track **where workers and firms use AI and what changes as a result**, and in their own research they use AI to survey occupational tasks and to rerun the calculations behind published papers. It was less a year in which conclusions about productivity or jobs converged on one side than a year in which questions once lumped into a single number could finally be measured separately.
 
 # 2026 in Numbers
 
-The edited list for January–December has **98 papers**. I added 1 paper from October, 4 from November and 7 from December to the 86-paper list as of November 28, and removed duplicates by working-paper number. Of these, **27 are featured papers of the month** and **71 are on the additional list**. The focus is on the economic effects of AI and on research that uses AI, with adjacent work on automation and machine learning included where it helps interpretation. The December 15 update added three papers (w36129, w36136, and w36146), and the December 22 update added two (w36164 and w36166). This is not a classified count of everything NBER published. So the month-to-month differences below cannot be read as evidence that AI research grew or shrank, and December is a mid-month count as of December 22.
+The edited list for January–December has **99 papers**. I added 1 paper from October, 4 from November and 8 from December to the 86-paper list as of November 28, and removed duplicates by working-paper number. Of these, **27 are featured papers of the month** and **72 are on the additional list**. The focus is on the economic effects of AI and on research that uses AI, with adjacent work on automation and machine learning included where it helps interpretation. The December 15 update added three papers (w36129, w36136, and w36146), the December 22 update added two (w36164 and w36166), and the December 23 update added one (w36156). This is not a classified count of everything NBER published. So the month-to-month differences below cannot be read as evidence that AI research grew or shrank, and December is a mid-month count as of December 23.
 
 | Month | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
-| Edited list | 8 | 8 | 8 | 8 | 8 | 7 | 9 | 7 | 7 | 8 | 13 | 7 | **98** |
+| Edited list | 8 | 8 | 8 | 8 | 8 | 7 | 9 | 7 | 7 | 8 | 13 | 8 | **99** |
 
 # What Changed Compared with 2024
 
@@ -354,6 +354,7 @@ For featured papers I chose the two or three that best show the month's research
 - [Unafraid and Underpaid: Occupational Choice When Workers Disagree About AI](https://www.nber.org/papers/w36094) · Joshua S. Gans, Peter Landry · w36094
 - [Forecast Information: A Practitioner’s Guide to Incorporating AI Predictions Into Empirical Measurement](https://www.nber.org/papers/w36129) · Ryan E. Kessler, Dmitry Taubinsky · w36129 ([author's public version](https://arxiv.org/pdf/2612.02894))
 - [A Theory of Partial Automation: Will Jobs be Commoditized or Winner-Take-All?](https://www.nber.org/papers/w36136) · Tianyu Fan, Pascual Restrepo · w36136
+- [An Automated Pipeline for Building Family Trees from Scanned Chinese Genealogies](https://www.nber.org/papers/w36156) · Yue Yu, Carol H. Shiue, Wolfgang Keller · w36156
 - [Artificial Intelligence and the Brave New World in Finance](https://www.nber.org/papers/w36164) · Markus K. Brunnermeier · w36164
 
 # Scope of the Count and How to Read It
