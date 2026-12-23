@@ -2,7 +2,7 @@
 author: Gunn Kim
 date: '2026-11-28'
 title: '2026년 NBER AI 연구 지도'
-summary: '2026년 12월 22일 기준 · NBER 워킹페이퍼를 중심으로'
+summary: '2026년 12월 23일 기준 · NBER 워킹페이퍼를 중심으로'
 draft: false
 slug: "nber-ai-research-2026"
 translationKey: "nber-ai-research-2026"
@@ -18,17 +18,17 @@ tags:
   - ai-trends
 ---
 
-*2026년 12월 22일 기준 · NBER 워킹페이퍼를 중심으로*
+*2026년 12월 23일 기준 · NBER 워킹페이퍼를 중심으로*
 
 올해 NBER에서 읽은 AI 논문을 나란히 놓으면, 경제학자들이 두 가지 일을 동시에 하고 있다는 게 보인다. 노동자와 기업이 AI를 **어디에 쓰고 무엇이 달라지는지** 추적하면서, 자기 연구에서도 AI로 직업별 과업을 조사하고 논문 계산을 다시 돌린다. 생산성이나 일자리에 대한 결론이 한쪽으로 모인 해라기보다, 지금까지 한 숫자로 뭉뚱그렸던 질문을 따로 잴 수 있게 된 해에 가깝다.
 
 # 숫자로 본 2026년
 
-1~12월 편집 목록은 **98편**이다. 11월 28일 기준 목록 86편에 10월 1편, 11월 4편, 12월 7편을 추가하고, 워킹페이퍼 번호로 중복을 제거했다. 이 중 **27편은 월별 대표 논문**, **71편은 추가 목록**이다. AI의 경제적 효과와 AI를 쓴 연구가 중심이고, 해석에 필요한 자동화·머신러닝 인접 연구도 포함했다. 12월 15일 갱신에서 3편(w36129·w36136·w36146), 12월 22일 갱신에서 2편(w36164·w36166)을 더했다. 이 숫자는 NBER 전체 발행량이 아니다. 특히 12월은 22일까지 확인한 중간 집계여서 다른 달과 편수를 그대로 비교할 수 없다.
+1~12월 편집 목록은 **99편**이다. 11월 28일 기준 목록 86편에 10월 1편, 11월 4편, 12월 8편을 추가하고, 워킹페이퍼 번호로 중복을 제거했다. 이 중 **27편은 월별 대표 논문**, **72편은 추가 목록**이다. AI의 경제적 효과와 AI를 쓴 연구가 중심이고, 해석에 필요한 자동화·머신러닝 인접 연구도 포함했다. 12월 15일 갱신에서 3편(w36129·w36136·w36146), 12월 22일 갱신에서 2편(w36164·w36166), 12월 23일 갱신에서 1편(w36156)을 더했다. 이 숫자는 NBER 전체 발행량이 아니다. 특히 12월은 23일까지 확인한 중간 집계여서 다른 달과 편수를 그대로 비교할 수 없다.
 
 | 월 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 합계 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
-| 편집 목록 | 8 | 8 | 8 | 8 | 8 | 7 | 9 | 7 | 7 | 8 | 13 | 7 | **98** |
+| 편집 목록 | 8 | 8 | 8 | 8 | 8 | 7 | 9 | 7 | 7 | 8 | 13 | 8 | **99** |
 
 # 2024년과 비교하면 무엇이 달라졌나
 
@@ -353,6 +353,7 @@ tags:
 - [Unafraid and Underpaid: Occupational Choice When Workers Disagree About AI](https://www.nber.org/papers/w36094) · Joshua S. Gans, Peter Landry · w36094
 - [Forecast Information: A Practitioner’s Guide to Incorporating AI Predictions Into Empirical Measurement](https://www.nber.org/papers/w36129) · Ryan E. Kessler, Dmitry Taubinsky · w36129 ([저자 공개 원문](https://arxiv.org/pdf/2612.02894))
 - [A Theory of Partial Automation: Will Jobs be Commoditized or Winner-Take-All?](https://www.nber.org/papers/w36136) · Tianyu Fan, Pascual Restrepo · w36136
+- [An Automated Pipeline for Building Family Trees from Scanned Chinese Genealogies](https://www.nber.org/papers/w36156) · Yue Yu, Carol H. Shiue, Wolfgang Keller · w36156
 - [Artificial Intelligence and the Brave New World in Finance](https://www.nber.org/papers/w36164) · Markus K. Brunnermeier · w36164
 
 # 집계와 해석의 범위
