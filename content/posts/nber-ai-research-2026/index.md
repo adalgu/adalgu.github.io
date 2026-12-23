@@ -2,7 +2,7 @@
 author: Gunn Kim
 date: '2026-11-28'
 title: '2026년 NBER AI 연구 지도'
-summary: '2026년 12월 22일 기준 · NBER 워킹페이퍼를 중심으로'
+summary: '2026년 12월 23일 기준 · NBER 워킹페이퍼를 중심으로'
 draft: false
 slug: "nber-ai-research-2026"
 translationKey: "nber-ai-research-2026"
@@ -18,17 +18,17 @@ tags:
   - ai-trends
 ---
 
-*2026년 12월 22일 기준 · NBER 워킹페이퍼를 중심으로*
+*2026년 12월 23일 기준 · NBER 워킹페이퍼를 중심으로*
 
 올해 NBER에서 읽은 AI 논문을 나란히 놓으면, 경제학자들이 두 가지 일을 동시에 하고 있다는 게 보인다. 노동자와 기업이 AI를 **어디에 쓰고 무엇이 달라지는지** 추적하면서, 자기 연구에서도 AI로 직업별 과업을 조사하고 논문 계산을 다시 돌린다. 생산성이나 일자리에 대한 결론이 한쪽으로 모인 해라기보다, 지금까지 한 숫자로 뭉뚱그렸던 질문을 따로 잴 수 있게 된 해에 가깝다.
 
 # 숫자로 본 2026년
 
-1~12월 편집 목록은 **98편**이다. 11월 28일 기준 목록 86편에 10월 1편, 11월 4편, 12월 7편을 추가하고, 워킹페이퍼 번호로 중복을 제거했다. 이 중 **30편은 월별 대표 논문**, **68편은 추가 목록**이다. AI의 경제적 효과와 AI를 쓴 연구가 중심이고, 해석에 필요한 자동화·머신러닝 인접 연구도 포함했다. 12월 15일 갱신에서는 12월 10일 발행분 가운데 대표 2편(w36136·w36146)과 추가 1편(w36129)을 더했고, 12월 22일 갱신에서는 12월 16일·18일 발행분 대표 2편(w36164·w36166)을 더했다. 이 숫자는 NBER 전체 발행량이 아니다. 특히 12월은 22일까지 확인한 중간 집계여서 다른 달과 편수를 그대로 비교할 수 없다.
+1~12월 편집 목록은 **99편**이다. 11월 28일 기준 목록 86편에 10월 1편, 11월 4편, 12월 8편을 추가하고, 워킹페이퍼 번호로 중복을 제거했다. 이 중 **27편은 월별 대표 논문**, **72편은 추가 목록**이다. AI의 경제적 효과와 AI를 쓴 연구가 중심이고, 해석에 필요한 자동화·머신러닝 인접 연구도 포함했다. 12월 15일 갱신에서 3편(w36129·w36136·w36146), 12월 22일 갱신에서 2편(w36164·w36166), 12월 23일 갱신에서 1편(w36156)을 더했다. 이 숫자는 NBER 전체 발행량이 아니다. 특히 12월은 23일까지 확인한 중간 집계여서 다른 달과 편수를 그대로 비교할 수 없다.
 
 | 월 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 합계 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
-| 편집 목록 | 8 | 8 | 8 | 8 | 8 | 7 | 9 | 7 | 7 | 8 | 13 | 7 | **98** |
+| 편집 목록 | 8 | 8 | 8 | 8 | 8 | 7 | 9 | 7 | 7 | 8 | 13 | 8 | **99** |
 
 # 2024년과 비교하면 무엇이 달라졌나
 
@@ -334,39 +334,27 @@ tags:
 
 **같이 읽기: AI가 혁신을 가속하면 경제 전체도 빨라질까?** Galor는 AI가 사람의 도움 없이 새로운 기술을 만들어낼 수 있는 문턱을 넘는다면, 지금까지의 완만한 생산성 추세가 훨씬 빠른 성장으로 바뀔 수 있다는 동태모형을 제시한다. 현재 생산성 통계에서 그런 전환을 확인한 것이 아니며, 문턱에 언제 도달할지도 추정하지 않는다. 앞의 Jones와 Tonetti는 노동에 남는 과업이 성장의 병목이 될 수 있다고 본다. 두 논문을 나란히 읽으면 쟁점은 ‘AI가 얼마나 똑똑해지느냐’에만 있지 않다. **AI가 새 지식을 만드는 속도와 기업이 그 지식을 실제 생산에 반영하는 속도는 같은가?** 두 연구를 가르는 가정을 구분해서 볼 필요가 있다.
 
-## 12월 AI를 쓰는 가계 모형과 AI를 예상하는 노동자
+## 12월 AI를 쓰는 가계 모형, 교실과 숙련의 변화
 
 **[Structural Macroeconomics with AI Agents](https://www.nber.org/papers/w36089)** · Antonio Coppola, Andreas Schaab · w36089
 
 **연구 도구 · 구조 모형과 시뮬레이션.** 소비·저축 모형에서 가계의 의사결정 규칙만 사전학습된 언어모델로 바꿨다. 모형을 맞출 때 쓰지 않은 소비 패턴 가운데 실업급여가 끝날 때 지출이 급감하는 현상 등을 기존 합리적 기대 모형보다 잘 재현했다. 이 결과는 특정 모형에서 과거 패턴을 맞춘 것이며, 새로운 사회보험 정책에 대한 실제 가계의 반응까지 검증한 것은 아니다.
 
-**[Unafraid and Underpaid: Occupational Choice When Workers Disagree About AI](https://www.nber.org/papers/w36094)** · Joshua S. Gans, Peter Landry · w36094
-
-**노동 · 직업 선택 이론.** 노동자마다 AI가 자기 직업을 얼마나 빨리 자동화할지 다르게 예상하면, 가장 낙관적인 사람이 노출도가 큰 직업으로 몰릴 수 있다는 모형이다. 기술 변화가 오기 전부터 누가 어떤 직업을 택하는지가 바뀔 수 있다는 점이 흥미롭다. 실제 임금이 얼마나 떨어졌는지나 채용이 줄었는지를 측정한 논문은 아니다.
-
-### 12월 15일 업데이트
-
-**[A Theory of Partial Automation: Will Jobs be Commoditized or Winner-Take-All?](https://www.nber.org/papers/w36136)** · Tianyu Fan, Pascual Restrepo · w36136
-
-**노동 · 이론과 과업 측정.** 직무 전체가 아니라 일부만 자동화될 때 누가 이득을 보는지는 자동화된 비중이 아니라 **어떤 요소가 자동화됐는지**에 달려 있다는 이론을 세운다. 직무 특화 숙련의 수익률이 가장 가파른 핵심 과업을 자동화하면 임금이 압축되고 최상위 현직자가 손해를 보는 상품화가, 주변 과업을 자동화하면 임금 격차가 벌어지는 승자독식이 나타난다. LLM으로 O*NET 과업의 핵심도와 자동화 노출도를 재 1980~2020년 자료에서 이 틀을 지지하는 결과를 찾고 AI의 효과를 전망했다. 실현된 AI 임금 효과가 아니라 과거 자동화에서 검증한 틀에 AI 전망을 얹은 결과다.
-
 **[The Effects of Teacher-Facing Generative AI: National K-12 Evidence](https://www.nber.org/papers/w36146)** · Christopher Campos, Eric Chyn, Ryan Lee, John Singleton · w36146
 
-**교육 · 조달기록과 시차 이중차분.** 미국 36개 주 5,076개 교육구·28,313개 학교의 교사 지원용 생성형 AI 플랫폼 도입 기록을 학교 성취도와 연결해, 도입 시점 차이를 이용한 시차 이중차분으로 효과를 추정했다. 도입 2년 뒤 수학·영어 성취도가 **+0.066 표준편차**, 중학교에서는 **+0.136 표준편차** 올랐다. 이득은 시간 절약보다 학생별 맞춤·소그룹 수업과 AI 연수·교사 지원이 많은 학교에서 컸고, 학생당 연 수 달러 수준인 라이선스 비용에 비해 효과가 크다고 본다. 교육구의 구매 기록에서 출발한 추정이므로 교사별 실제 사용량까지 분리해 측정한 것은 아니다.
-
-**그 밖에 살펴볼 논문**
-
-- [Forecast Information: A Practitioner’s Guide to Incorporating AI Predictions Into Empirical Measurement](https://www.nber.org/papers/w36129) · Ryan E. Kessler, Dmitry Taubinsky · w36129 ([저자 공개 원문](https://arxiv.org/pdf/2612.02894))
-
-### 12월 22일 업데이트
-
-**[Artificial Intelligence and the Brave New World in Finance](https://www.nber.org/papers/w36164)** · Markus K. Brunnermeier · w36164
-
-**금융 · 개념과 정책.** 경제학은 사람들이 아는 것이 달라도 공통의 이해 위에서 세계를 서로에게 설명할 수 있다고 전제하는데, 에이전틱 AI의 도입은 이 신뢰의 배열을 흔드는 질적으로 다른 혁신이라고 본다. AI 에이전트가 인간의 사고와 반응을 학습할 수 있는 반면 인간은 에이전트의 행동을 해석하거나 안정적으로 예측하지 못하는 **비대칭적 이해**(asymmetric understanding)가 생기고, 이는 가격 신호에서 정보를 읽기 어렵게 만들고 중앙은행을 시장과 소통할 때 전략적 불리함에 놓이게 한다. 이에 대비해 인간의 대체 수단을 남기는 분리된 시장(segmented markets), 더 단순하고 견고한 중앙은행 규칙, 전략적 모호성 축소를 제안한다. 모형이나 실증 추정이 아니라 논증 중심의 정책 에세이다.
+**교육 · 조달기록과 시차 이중차분.** 미국 36개 주 교육구 5,076곳의 3~8학년 성취도 자료를 분석했고, 이 가운데 교사 지원용 생성형 AI 플랫폼을 도입한 곳은 353곳이었다. 도입 시점이 다른 교육구를 비교한 결과, 초기 도입 집단이 뒷받침하는 2년 시점의 추정치는 수학·영어 합산 **+0.066 표준편차**, 중학교는 **+0.136 표준편차**였다. 맞춤·소그룹 수업과 교사 연수가 활발하다고 보고한 학교에서 향상이 더 컸지만, 연구는 각 경로의 인과 효과나 시간 절약 대비 기여도를 따로 추정하지 않았다. 학생당 연 수 달러는 라이선스 비용이지 총 도입 비용은 아니다. [저자 원문, 표 1 및 6절](https://bfi.uchicago.edu/wp-content/uploads/2026/12/BFI_WP_2026-159-1.pdf#page=13)
 
 **[Where the Young Learn: AI and the Pipeline of Experts](https://www.nber.org/papers/w36166)** · Fernando E. Alvarez, Francisco J. Buera, Nicholas Trachter · w36166
 
 **노동 · 빈티지 인적자본 이론.** 경험이 특정 기술에 매여 있고 주니어 업무를 통해서만 쌓이는 빈티지 인적자본 모형에서, AI가 학습의 양이 아니라 학습의 장소를 바꾸면 값싼 AI가 경험의 가치를 깎지 않고 오히려 높인다고 보인다. AI는 성숙한 구형 빈티지의 기술이고, 구형 기술은 거기서 얻은 숙련의 가치가 낮아 주니어 임금을 가장 높게 주므로 AI를 가장 집약적으로 쓴다. 따라서 값싼 AI는 구형 기술을 더 오래 쓰게 해 경력 임금 곡선을 가파르게 하고 모든 근로자의 생애 소득을 높인다. 경험이 주니어 업무를 너무 쉽게 대체할 수 있으면, 즉 AI만큼 대체 가능하면 이 결과는 깨지며, AI가 거의 무료이고 경험이 필수적이면 청년층은 거의 최신 기술에서만 훈련한다. 모형의 결과이지 실증 추정은 아니다.
+
+**그 밖에 살펴볼 논문**
+
+- [Unafraid and Underpaid: Occupational Choice When Workers Disagree About AI](https://www.nber.org/papers/w36094) · Joshua S. Gans, Peter Landry · w36094
+- [Forecast Information: A Practitioner’s Guide to Incorporating AI Predictions Into Empirical Measurement](https://www.nber.org/papers/w36129) · Ryan E. Kessler, Dmitry Taubinsky · w36129 ([저자 공개 원문](https://arxiv.org/pdf/2612.02894))
+- [A Theory of Partial Automation: Will Jobs be Commoditized or Winner-Take-All?](https://www.nber.org/papers/w36136) · Tianyu Fan, Pascual Restrepo · w36136
+- [An Automated Pipeline for Building Family Trees from Scanned Chinese Genealogies](https://www.nber.org/papers/w36156) · Yue Yu, Carol H. Shiue, Wolfgang Keller · w36156
+- [Artificial Intelligence and the Brave New World in Finance](https://www.nber.org/papers/w36164) · Markus K. Brunnermeier · w36164
 
 # 집계와 해석의 범위
 
