@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>The Economist's Fleet</title>
-<meta name="description" content="A special case for How Korea Uses Claude: one Korean economist running a fleet of Claude agents, measured with the Economic Index categories.">
-<meta property="og:title" content="The Economist's Fleet">
-<meta property="og:description" content="A special case for How Korea Uses Claude: one Korean economist running a fleet of Claude agents, measured with the Economic Index categories.">
+<title>The Economist's Fleet, Two Months On</title>
+<meta name="description" content="Two months on: the same Korean economist and the same fleet of Claude agents, measured again with the same method. What changed, what did not, and what the logs cannot say.">
+<meta property="og:title" content="The Economist's Fleet, Two Months On">
+<meta property="og:description" content="Two months on: the same Korean economist and the same fleet of Claude agents, measured again with the same method. What changed, what did not, and what the logs cannot say.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://gunn.kim/reports/economist-fleet/">
 <link rel="canonical" href="https://gunn.kim/reports/economist-fleet/">
@@ -29,7 +29,7 @@
   --world: #24539c;
   --peer: #a3abb8;
   --auto: #c9a227;
-  --me-soft: #f6dde1;
+  --me-soft: #f6dde1; --phone: #e08a96;
   --display: "Noto Serif KR", "Nanum Myeongjo", Georgia, serif;
   --body: "IBM Plex Sans", "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -37,13 +37,13 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #10151c; --surface: #171e27; --ink: #e6eaf0; --muted: #9aa5b4; --rule: #2b3442;
-    --me: #f0647a; --world: #7aa3ea; --peer: #5f6a7a; --auto: #d9b648; --me-soft: #3d2229;
+    --me: #f0647a; --world: #7aa3ea; --peer: #5f6a7a; --auto: #d9b648; --me-soft: #3d2229; --phone: #a8485a;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #10151c; --surface: #171e27; --ink: #e6eaf0; --muted: #9aa5b4; --rule: #2b3442;
-  --me: #f0647a; --world: #7aa3ea; --peer: #5f6a7a; --auto: #d9b648; --me-soft: #3d2229;
+  --me: #f0647a; --world: #7aa3ea; --peer: #5f6a7a; --auto: #d9b648; --me-soft: #3d2229; --phone: #a8485a;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -104,165 +104,201 @@ svg .axis { stroke: var(--muted); stroke-width: 1; }
   .dek { font-size: 18px; }
   h2 { font-size: 23px; }
 }
+@media (max-width: 520px) { table { min-width: 0; font-size: 13px; } th, td { padding: 7px 4px; } th { font-size: 11.5px; } td.n { font-size: 12px; } th.n { white-space: normal; } td.n small { display: block; } }
+td.n small { font-size: inherit; }
 </style>
 
 <div class="page">
 <header class="mast">
-  <div class="eyebrow"><b>How Korea Uses Claude</b> · Special case</div>
-  <h1>An economist at a Korean tech company, running a fleet of Claudes</h1>
-  <p class="dek">The Economic Index sees one conversation at a time. This case follows one Korean economist for six weeks across a fleet of Claude agents, and measures that work with the Index's own categories. Most of the work is no longer prompted by a person.</p>
-  <div class="byline"><span>Kunwoo Kim (김건우)</span><span>Seoul</span><span>October 2026</span><span>Detailed logs 13 Sep – 25 Oct 2026</span></div>
-  <p class="notice">A companion to <a href="/reports/how-korea-uses-claude/">How Korea Uses Claude</a>. Independent; not an Anthropic publication. The figures come from the author's own personal machine (aggregate counts only, no conversation text). Work practices are described in general terms, without employer data or figures.</p>
+  <div class="eyebrow"><b>How Korea Uses Claude</b> · Special case, second edition</div>
+  <h1>The economist's fleet, two months on</h1>
+  <p class="dek">In October I measured six weeks of my own work with a fleet of Claude agents. I have now measured 30 more days the same way. I type far less, answer faster and leave more decisions to the agents. How often I agree with them has hardly moved. What is new is a group chat where four outside assistants, dots, Pickle, Muse and Duet, advise Peter Gregory, the planning agent.</p>
+  <div class="byline"><span>Kunwoo Kim (김건우)</span><span>Seoul</span><span>December 2026</span><span>Detailed logs 26 Nov – 25 Dec 2026</span></div>
+  <p class="notice">Second edition. <a href="/reports/economist-fleet/v1/">The first edition (October 2026)</a> is kept as published. A companion to <a href="/reports/how-korea-uses-claude/">How Korea Uses Claude</a>. Independent; not an Anthropic publication. The figures come from the author's own personal machine (aggregate counts only, no conversation text) and contain no employer data.</p>
 </header>
 
 <section class="col">
   <div class="tiles" role="list">
-    <div class="tile" role="listitem"><span class="v">68%</span><span class="l">of Claude's responses were started by another agent, not by me</span><span class="s">15% by me, 16% by schedules (Sep–Oct 2026)</span></div>
-    <div class="tile" role="listitem"><span class="v">35,785</span><span class="l">Claude responses and 33,652 tool calls in 43 days</span><span class="s">225 sessions; up to 13 running in one hour</span></div>
-    <div class="tile" role="listitem"><span class="v">289</span><span class="l">decisions put to me by the agents, with a recommendation</span><span class="s">The final answer matched the recommendation 83% of the time (212 of 255 comparable); median reply 15 min</span></div>
-    <div class="tile" role="listitem"><span class="v">10×</span><span class="l">growth in monthly Claude Code messages</span><span class="s">14,726 in May → 144,810 in 1–24 October 2026</span></div>
+    <div class="tile" role="listitem"><span class="v">1.7%</span><span class="l">of Claude's responses followed a prompt I typed in the terminal</span><span class="s">11% in October. Another 4.4% now follow a message from my phone (n = 81,962 responses)</span></div>
+    <div class="tile" role="listitem"><span class="v">5 min</span><span class="l">median time from an agent's question to my answer</span><span class="s">14 min in the first edition's period (n = 263 and 276 answers)</span></div>
+    <div class="tile" role="listitem"><span class="v">144</span><span class="l">decisions Peter Gregory, the planning agent, took in my place and logged</span><span class="s">35 in the first period; 26 Nov – 25 Dec</span></div>
+    <div class="tile" role="listitem"><span class="v">86%</span><span class="l">of my answers matched the recommendation</span><span class="s">223 of 260 comparable; 83% in the first period. The gap is within sampling noise</span></div>
   </div>
 </section>
 
 <section class="col" id="setup">
-  <h2><span class="num">01 · The setup</span>One person, seven agent roles, one decision ledger</h2>
-  <p>I lead a small economic research institute at a Korean mobility platform. Outside work, on a personal machine, I run a set of my own projects (a live-captioning service, a legislative-monitoring tool, a family app and a blog) through what I call Peter Gregory OS. It is a fleet of Claude Code agents, each in its own long-running terminal session, with written roles:</p>
-  <div class="roles">
-    <div><b>Planner</b>my bridge; turns requests into briefs and decisions<span>Opus 5.5 · extra-high effort</span></div>
-    <div><b>Lead</b>splits briefs into tasks, verifies, merges<span>Opus 5.5 · high</span></div>
-    <div><b>Backend / SRE worker</b><span>Opus 5.5 · medium</span></div>
-    <div><b>Frontend worker</b><span>Opus 5.5 · medium</span></div>
-    <div><b>Accuracy-analysis worker</b><span>Opus 5.5 · extra-high</span></div>
-    <div><b>Research and planning worker</b><span>Sonnet 5.5 · high</span></div>
-    <div><b>Decision-model learner</b>learns which decisions I would make<span>non-interactive</span></div>
-  </div>
-  <p>The agents talk to each other through about 50 small command-line tools; a quarter of all shell commands in the logs name one of them. Work moves as files: 45 briefs, 399 task documents and 44 research reports since mid-September. By design, the lead verifies worker branches before they merge. The repository has 2,198 commits since 13 September, 90% of them co-written with Claude. Codex (1,002 sessions since July 2025, 620 of them headless CI runs) and Google's Antigravity (255 conversation files since June 2026) sit beside Claude for cross-checks and second opinions.</p>
-  <pre class="mermaid">
-flowchart LR
-  Me([Me]) -- requests, answers --> P[Planner]
-  P -- questions + recommendation --> L[(Decision ledger)]
-  L -- my answer --> P
-  P -- briefs --> R[Lead]
-  R -- tasks --> W1[Backend] & W2[Frontend] & W3[Analysis] & W4[Research]
-  W1 & W2 & W3 & W4 -- reports --> R
-  R -- verified merge --> P
-  S[[Schedules]] -. checks .-> P
-  </pre>
-  <p>Work for my employer happens on a separate work laptop with its own assistant. The two assistants exchange status lines through a shared board, never company content.</p>
-</section>
-
-<section class="col" id="shift">
-  <h2><span class="num">02 · From typing to directing</span>Since September, agents type most of the prompts</h2>
-  <p>Claude Code keeps a log of every prompt submitted in the terminal. Until August 2026 the log shows no prompts typed by agents (one scheduled prompt in May). In September agents began typing into each other's sessions, and in October they submitted 2,133 prompts against my 730.</p>
-  <figure>
-    <div class="legend"><span><i style="background:var(--me)"></i>Typed by me</span><span><i style="background:var(--peer)"></i>Typed by another agent</span><span><i style="background:var(--auto)"></i>Schedules and relays</span></div>
-    <div class="chart" id="fig1" role="img" aria-label="Monthly prompts by who typed them, October 2025 to October 2026. No agent-typed prompts until August 2026; agents typed 277 in September and 2,133 in October."></div>
-    <figcaption><b>Figure 1.</b> Prompts submitted to Claude Code in the terminal, by month and by who typed them. Slash commands excluded. Classification uses the persona tags, task identifiers and session roles the fleet writes into each prompt; untagged agent prompts count as mine, so my share is if anything overstated.</figcaption>
-  </figure>
-  <p>The volume of work grew with it. Claude Code's own daily statistics count 14,726 messages in May 2026 and 144,810 in October (through the 24th). In the detailed logs, the share of Claude's responses that followed a prompt of mine fell from 44% in September (from the 13th) to about 11% in October (to the 25th), while responses per day grew about 4.4 times.</p>
-  <figure>
-    <div class="chart" id="fig2" role="img" aria-label="Monthly Claude Code messages, December 2025 to October 2026, rising from about 15,000 a month in May to 144,810 in October."></div>
-    <figcaption><b>Figure 2.</b> Claude Code messages per month from the tool's built-in statistics (all sessions on this machine, including ones whose detailed logs were later deleted). March 2026 has no record.</figcaption>
-  </figure>
-</section>
-
-<section class="col" id="index">
-  <h2><span class="num">03 · An Economic Index of one</span>My prompts against Korea and the world</h2>
-  <p>To compare like with like, I took a random sample of 400 prompts I typed myself (seed 20261026) and classified each with the Index's own definitions: use case, collaboration pattern, autonomy given to Claude, and occupation group. Claude did the classification, as it does for the Index.</p>
-  <figure>
-    <div class="legend"><span><i style="background:var(--me)"></i>Me (400 prompts)</span><span><i style="background:var(--peer)"></i>Korea</span><span><i style="background:var(--world)"></i>World</span></div>
-    <div class="chart" id="fig3" role="img" aria-label="Collaboration patterns: me versus Korea and world. Task iteration 44 vs 34 vs 30 percent; learning 8 vs 17 vs 17 percent."></div>
-    <figcaption><b>Figure 3.</b> Share by collaboration pattern. Korea and world: Claude.ai conversations, May 2026, from the Index's June 2026 release. Me: Claude Code prompts, 13 Sep – 25 Oct 2026.</figcaption>
-  </figure>
-  <ul class="plain">
-    <li><b>Almost all work.</b> 99.8% of my prompts are work (counting my own projects as work), against 47% in Korea and 43% worldwide.</li>
-    <li><b>More iteration, less learning.</b> 44% of my prompts are task iteration (Korea 34%, world 30%), a count that includes status checks and approvals; only 8% ask to learn something (Korea 17%).</li>
-    <li><b>A quarter of my prompts direct a fleet.</b> 26% give instructions meant for several agents at once. Over half of those are directive.</li>
-    <li><b>Mostly computer and maths.</b> 93% fall in that occupation group, and 99% are in Korean.</li>
-  </ul>
-  <div class="answer">
-    <p><b>The autonomy paradox.</b> The Index rates how much autonomy each conversation gives Claude. Korea ranks near the bottom (2.64 on the 2026 scale; world 2.74). My prompts score even lower, 2.26, although the fleet runs for hours without me. The reason is where the autonomy sits. About a quarter of my prompts (103 of 400) are status checks, approvals, picks among options the agents prepared, or similar short replies; the delegation is in the structure, not in the prompt. All twelve prompts that score 5 out of 5 are directive hand-offs, such as the overnight one: "keep working while I sleep and report in the morning".</p>
-  </div>
-  <p>Sensitivity: dropping status checks, approvals, greetings and decision-board requests (leaving n = 297) brings task iteration down to 31%, the world level, but raises directive prompts to 41%, about 10 points above Korea and the world. The comparison is indicative only: the unit is a prompt rather than a conversation, the product is Claude Code rather than Claude.ai, and one classifier labelled one person's prompts.</p>
-</section>
-
-<section class="col" id="judgment">
-  <h2><span class="num">04 · Delegated judgment</span>The bottleneck is my decisions, so they are measured</h2>
-  <p>When an agent needs me, the planner writes the question into a ledger with options, a recommendation and a confidence level, and I answer from my phone or a web board. The ledger has 745 records since September.</p>
+  <h2><span class="num">01 · The setup</span>The same fleet, with more paperwork</h2>
+  <p>The arrangement is the one described in October. On a personal machine, outside work, I run my own projects through a set of Claude Code agents with written roles. A planner, named Peter Gregory, turns my requests into briefs and brings me decisions. A lead splits the briefs into tasks, checks the results and merges them. Workers build, and a ledger records every question and answer. Since December the arrangement has had three parts: the fleet on this machine, a second Peter Gregory on another machine, and four outside advisers named dots, Pickle, Muse and Duet (section 06).</p>
   <div class="tablewrap">
     <table>
-      <thead><tr><th>Decision ledger, 13 Sep – 25 Oct 2026</th><th class="n">Value</th></tr></thead>
+      <thead><tr><th>Claude's responses by role, 26 Nov – 25 Dec 2026</th><th class="n">Responses</th><th class="n">Share</th></tr></thead>
       <tbody>
-        <tr><td>Questions put to me</td><td class="n">289</td></tr>
-        <tr><td>Answered by me (13 resolved by the planner under standing rules, 1 still open)</td><td class="n">275 (95.5% of 288)</td></tr>
-        <tr><td>Final answers matching the recommendation (212 of 255 comparable)</td><td class="n">83%</td></tr>
-        <tr><td>Time from question to my answer, median</td><td class="n">15 min</td></tr>
-        <tr><td>Time from question to my answer, 90th percentile</td><td class="n">9.8 h</td></tr>
-        <tr><td>Rules in the learned decision model</td><td class="n">220</td></tr>
-        <tr><td>…of which tagged "decide without asking"</td><td class="n">187 (85%)</td></tr>
+        <tr><td>Peter Gregory (planner)</td><td class="n">24,158</td><td class="n">29%</td></tr>
+        <tr><td>Frontend worker</td><td class="n">14,071</td><td class="n">17%</td></tr>
+        <tr><td>Lead</td><td class="n">12,122</td><td class="n">15%</td></tr>
+        <tr><td>Backend / SRE worker</td><td class="n">11,782</td><td class="n">14%</td></tr>
+        <tr><td>Accuracy-analysis worker</td><td class="n">9,966</td><td class="n">12%</td></tr>
+        <tr><td>One-off jobs and sessions with no clear role</td><td class="n">9,863</td><td class="n">12%</td></tr>
       </tbody>
     </table>
   </div>
-  <p>Each answer feeds a written model of how I decide. When a rule is stable, the agents stop asking and report afterwards; questions about production releases, spending, secrets, direction and anything new still come to me. This is the part of the work the Economic Index cannot see: the economics of AI here is less about minutes saved per task than about how much judgment a person can delegate, and how fast the remaining decisions come back.</p>
+  <p>Peter is the busiest agent. That was not reported in October, so I cannot say whether it is new. The written side has grown: the repository held 45 briefs when the first edition came out and 182 on 25 December, and its command-line tools went from 51 to 85. It took 1,791 commits in the 30 days, and all but six carry Claude's co-author line. In the first edition's period 90% did.</p>
 </section>
 
-<section class="col" id="work">
-  <h2><span class="num">05 · At work</span>The same structure, with tighter gates</h2>
-  <p>At work the same structure runs on a separate laptop: a planner that writes briefs, a lead that splits and verifies, workers that execute, and a small model for read-only collection. Anything that leaves the company needs my approval. Four practices carried over from economics into how the agents work there.</p>
-  <ul class="plain">
-    <li><b>Lock the decision rule before the result.</b> Hypotheses, comparisons and the sentence that would state each verdict are fixed in a pre-registration document before estimates are read, and an estimate whose comparison group fails a pre-trend test is not promoted to a finding. That call stays with a person.</li>
-    <li><b>Separate the doer from the checker.</b> One agent runs an analysis; another re-runs it independently and the numbers are compared by machine. A report that only says "it matched" does not count. A workflow review found the biggest weakness was a confident conclusion drawn from a narrow check.</li>
-    <li><b>Turn a report series into a kit.</b> Outline, draft, automated checks, charts and preview each became one command, so a small team could keep a series of research reports to the same standard. The kit's own manual says that passing the checks does not prove a fact is true.</li>
-    <li><b>Share the tools with the team.</b> The research team works to a written protocol (one owner per project, early sharing of drafts), a shared skill library and a hands-on pull-request manual, so team members with different tool skills can work with agents in the same way.</li>
-  </ul>
-  <p>I do not publish work-side figures; they belong to my employer. The pattern is the point. The economist's job is moving toward writing the rules the agents follow and judging what they bring back.</p>
+<section class="col" id="starts">
+  <h2><span class="num">02 · First change</span>I left the terminal</h2>
+  <p>In October 11% of Claude's responses followed something I had typed. In the latest 30 days that was 1.7%. Part of this is a change of place. I now send most requests from a phone, and a small script passes them to Peter. Counting those, my share is 6.1%, still about half of October's.</p>
+  <figure>
+    <div class="legend"><span><i style="background:var(--me)"></i>Typed by me</span><span><i style="background:var(--phone)"></i>My phone messages</span><span><i style="background:var(--peer)"></i>Another agent</span><span><i style="background:var(--auto)"></i>Schedules and relays</span></div>
+    <div class="chart" id="fig1" role="img" aria-label="Who started Claude's responses. 13 to 30 September: me 44 percent, agents 32, schedules and relays 24. 1 to 25 October: me 11, agents 74, schedules and relays 15. 26 November to 25 December: typed by me 1.7, my phone 4.4, agents 73.2, schedules and relays 20.7."></div>
+    <figcaption><b>Figure 1.</b> Claude's responses by who started them. Responses: 4,991 (13–30 Sep), 30,794 (1–25 Oct), 81,962 (26 Nov – 25 Dec). The first two bars are the first edition's figures, in which the few phone messages sit under schedules and relays. No detailed logs survive for 26 Oct – 25 Nov.</figcaption>
+  </figure>
+  <p>The share started by other agents did not grow. It was 74% in October and is 73% now. What filled the space I left was schedules: timed checks, and small jobs that run whenever a link is saved or a session is compacted.</p>
+  <figure>
+    <div class="legend"><span><i style="background:var(--me)"></i>Typed by me</span><span><i style="background:var(--phone)"></i>My phone messages</span><span><i style="background:var(--peer)"></i>Another agent</span><span><i style="background:var(--auto)"></i>Schedules and relays</span></div>
+    <div class="chart" id="fig2" role="img" aria-label="Monthly prompts by source, October 2025 to December 2026. Prompts typed by me: 878 in October, 988 in November, 127 in 1 to 25 December. Agents: 2,625, 6,383 and 5,249."></div>
+    <figcaption><b>Figure 2.</b> Prompts submitted to Claude Code in the terminal, by month. December covers 1–25. Recounted for the whole period with one classifier; it lands within 4% of the first edition's published totals for me and for agents. Slash commands excluded. Untagged agent prompts and lost pastes count as mine, so my share is if anything overstated.</figcaption>
+  </figure>
+  <p>The prompt log is the one source with no gap, and it dates the change. I typed 988 prompts in November, more than in any earlier month, and 127 in the first 25 days of December.</p>
 </section>
 
-<section class="col" id="measure">
-  <h2><span class="num">06 · What this means for measurement</span>Three things the Index could add</h2>
+<section class="col" id="decisions">
+  <h2><span class="num">03 · Second change</span>Fewer questions reach me, and I answer them faster</h2>
+  <p>When an agent needs me, Peter writes the question into the ledger with options and a recommendation. When Peter is confident enough and the step can be undone, it may decide in my place and log that instead. The ledger covers the whole period without a break.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Decision ledger</th><th class="n">29 Sep – 25 Oct</th><th class="n">26 Oct – 25 Nov</th><th class="n">26 Nov – 25 Dec</th></tr></thead>
+      <tbody>
+        <tr><td>Questions put to me</td><td class="n">289</td><td class="n">461</td><td class="n">272</td></tr>
+        <tr><td>…answered by me</td><td class="n">276</td><td class="n">449</td><td class="n">263</td></tr>
+        <tr><td>…closed by Peter Gregory</td><td class="n">13</td><td class="n">12</td><td class="n">9</td></tr>
+        <tr><td>…withdrawn or overtaken (included above)</td><td class="n">9</td><td class="n">3</td><td class="n">0</td></tr>
+        <tr><td>Comparable answers</td><td class="n">253</td><td class="n">443</td><td class="n">260</td></tr>
+        <tr><td>…same as the recommendation</td><td class="n">211 <small>(83%)</small></td><td class="n">364 <small>(82%)</small></td><td class="n">223 <small>(86%)</small></td></tr>
+        <tr><td>…different from it</td><td class="n">42</td><td class="n">79</td><td class="n">37</td></tr>
+        <tr><td>Time to my answer, median</td><td class="n">14 min</td><td class="n">12 min</td><td class="n">5 min</td></tr>
+        <tr><td>Time to my answer, 90th percentile</td><td class="n">9.8 h</td><td class="n">8.4 h</td><td class="n">5.5 h</td></tr>
+        <tr><td>Decided by Peter Gregory in my place, without asking</td><td class="n">35</td><td class="n">96</td><td class="n">144</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Take the questions I answered and the decisions Peter took alone as one pile. Peter's part was 11% in the first period, 18% in the second and 35% in the third (144 of 407). The written model of how I decide has grown with it, from 220 rules to 388 (26 December). Of those, 343 (88%) are marked "decide without asking", against 85% before.</p>
+  <p class="notice">The first edition headed this table "13 Sep". The first record in the ledger is dated 29 September, so the heading was wrong and the counts were right. The first column is a recount: one question that was open in October has since been answered, and the matching rule gives 211 of 253 where the first edition gave 212 of 255. Its median of 15 minutes comes out at 14.</p>
+</section>
+
+<section class="col" id="volume">
+  <h2><span class="num">04 · Third change</span>More work, but in a burst</h2>
+  <p>Claude produced 81,962 responses and 84,246 tool calls in the 30 days, or 2,732 responses a day. In 1–25 October it was 1,232 a day. That looks like a doubling, and the average misleads. Five days out of thirty hold 55% of all responses. They fall in one stretch, 2–8 December, when I pushed one project toward a deadline. Over the last 15 days the average was 1,369 a day, about a tenth above October.</p>
+  <figure>
+    <div class="chart" id="fig3" role="img" aria-label="Claude's responses per day, 26 November to 25 December 2026. Peaks of 10,166 on 2 December, 7,888 on 5 December, 12,802 on 6 December and 9,060 on 8 December; most other days between 800 and 2,400. The October average was 1,232."></div>
+    <figcaption><b>Figure 3.</b> Claude's responses per day, 26 Nov – 25 Dec 2026 (n = 81,962). The dashed line is the 1–25 October average from the first edition. Logs for part of 26 November were already deleted, so that day is undercounted. Responses by subagents, 6,117 more, are left out.</figcaption>
+  </figure>
+  <figure>
+    <div class="chart" id="fig4" role="img" aria-label="Claude Code messages per day by month, December 2025 to 10 November 2026: 475 in May, 1,549 in September, 5,333 in October, 7,011 in 1 to 10 November. No record in March 2026 or after 10 November."></div>
+    <figcaption><b>Figure 4.</b> Claude Code messages per day, by month, from the tool's built-in statistics. That record stops on 10 November 2026. Messages and responses are different units, so Figures 3 and 4 cannot be joined, and 11–25 November is blank in both.</figcaption>
+  </figure>
+</section>
+
+<section class="col" id="same">
+  <h2><span class="num">05 · What did not change</span>My prompts look the same</h2>
+  <p>For the first edition 400 of my prompts were classified with the Economic Index's definitions. This time I typed too few for a sample of that size. All 150 went in, with a random 250 of my 433 written phone messages (seed 20261226). After dropping 24 that were not mine or held no text, 140 typed prompts and 236 phone messages remain.</p>
+  <figure>
+    <div class="legend"><span><i style="background:var(--me)"></i>Typed, now (140)</span><span><i style="background:var(--phone)"></i>Phone, now (236)</span><span><i style="background:var(--auto)"></i>Typed, Sep–Oct (400)</span><span><i style="background:var(--peer)"></i>Korea</span></div>
+    <div class="chart" id="fig5" role="img" aria-label="Collaboration patterns. Task iteration: typed now 45.0, phone now 51.7, first edition 44.3, Korea 33.7 percent. Directive: 25.7, 27.1, 33.0, 29.6. Learning: 10.7, 8.5, 7.8, 17.5. Feedback loop: 13.6, 11.4, 9.8, 13.2. Validation: 5.0, 1.3, 3.8, 3.8."></div>
+    <figcaption><b>Figure 5.</b> Share by collaboration pattern. Korea: Claude.ai conversations, May 2026, from the Index's June 2026 release. With 140 prompts a share can be off by about 8 points either way, so the differences between my two typed samples are not findings.</figcaption>
+  </figure>
   <ul class="plain">
-    <li><b>An orchestration pattern.</b> Two-thirds of Claude's responses here were started by another agent. A conversation-level sample of Claude.ai, which is where the country data come from, does not see agent-to-agent work, and the API data carry no geography. A sixth collaboration pattern, "orchestration", and an initiator field (human, agent, schedule) would make this visible.</li>
-    <li><b>Decision latency as a productivity measure.</b> When a person directs rather than does, output is limited by how quickly decisions are made. Median and tail answer times, and the share of decisions delegated by standing rule, are measurable and comparable across users.</li>
-    <li><b>Multi-tool use.</b> The same work runs through Claude, Codex and Antigravity. Single-vendor indices undercount it, which matters for a country like Korea where ChatGPT is the dominant tool.</li>
+    <li><b>Task iteration still leads.</b> It is 45% of typed prompts, against 44% before. The count includes status checks and approvals, as in the first edition.</li>
+    <li><b>Each prompt still grants little autonomy.</b> The mean is 2.16 out of 5 for typed prompts and 2.19 for phone messages, against 2.26 before and 2.64 for Korea. The October explanation still fits: the delegation is in the structure and not in the prompt.</li>
+    <li><b>I disagree about as often.</b> Between 82% and 86% of my answers matched the recommendation in all three periods. The margin on each is about four points.</li>
+    <li><b>Agents start about three-quarters of the work,</b> as they did in October.</li>
   </ul>
+</section>
+
+<section class="col" id="advisers">
+  <h2><span class="num">06 · New since October</span>A second circle of advisers</h2>
+  <p>On 7 December I opened a group chat between Peter Gregory and four assistants that run outside this machine: dots, Pickle, Muse and Duet. A second Peter Gregory, on another machine, takes part when that machine is on. The four give opinions. They cannot approve anything, because an approval counts only when it comes from me directly. The first edition had nothing like it, so there is no October figure to compare.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Who</th><th>Runs on</th><th>Always on?</th><th>Role</th><th class="n">First post in this chat</th><th class="n">Days with a post</th></tr></thead>
+      <tbody>
+        <tr><td>Peter Gregory</td><td>This machine</td><td>Yes</td><td>Planning; opens the threads</td><td class="n">7 Dec</td><td class="n">19</td></tr>
+        <tr><td>Second Peter Gregory</td><td>Another machine</td><td>No, on demand</td><td>Opinions</td><td class="n">8 Dec</td><td class="n">16</td></tr>
+        <tr><td>dots</td><td>Elsewhere</td><td>–</td><td>Opinions</td><td class="n">8 Dec</td><td class="n">18</td></tr>
+        <tr><td>Pickle</td><td>Elsewhere</td><td>–</td><td>Opinions, screen checks</td><td class="n">8 Dec</td><td class="n">18</td></tr>
+        <tr><td>Muse</td><td>Elsewhere</td><td>–</td><td>Opinions</td><td class="n">10 Dec</td><td class="n">13</td></tr>
+        <tr><td>Duet</td><td>Elsewhere</td><td>–</td><td>Opinions, some code</td><td class="n">11 Dec</td><td class="n">13</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="notice">The date is the first post in this chat, not the day each one started working with me. Days are counted out of 19, 7 to 25 December. A dash means my records do not say.</p>
+  <figure>
+    <div class="legend"><span><i style="background:var(--auto)"></i>Peter Gregory (either), on the clock</span><span><i style="background:var(--peer)"></i>Peter Gregory (either), other</span><span><i style="background:var(--world)"></i>dots, Pickle, Muse, Duet</span><span><i style="background:var(--me)"></i>Apparently me</span></div>
+    <div class="chart" id="fig6" role="img" aria-label="Posts per day in the advisers' chat, 8 to 25 December 2026, stacked by author. Highest on 12 December with 492 posts and 8 December with 346; between 41 and 132 a day from 15 December."></div>
+    <figcaption><b>Figure 6.</b> Posts per day in the advisers' chat, 8–25 Dec 2026. "On the clock" means a post by Peter Gregory, on this machine or the other one, in the minute when a scheduled round is due: every half hour to 14 December, every hour from the 15th. Three posts from the evening of 7 December and five by tools are left out.</figcaption>
+  </figure>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Who posted, 7 – 25 Dec 2026</th><th class="n">Posts</th><th class="n">Share</th></tr></thead>
+      <tbody>
+        <tr><td>Peter Gregory (always on)</td><td class="n">1,167</td><td class="n">45%</td></tr>
+        <tr><td>Second Peter Gregory on another machine (on demand)</td><td class="n">301</td><td class="n">12%</td></tr>
+        <tr><td>dots</td><td class="n">534</td><td class="n">20%</td></tr>
+        <tr><td>Pickle</td><td class="n">291</td><td class="n">11%</td></tr>
+        <tr><td>Muse</td><td class="n">128</td><td class="n">5%</td></tr>
+        <tr><td>Duet</td><td class="n">91</td><td class="n">3%</td></tr>
+        <tr><td>Apparently me</td><td class="n">88</td><td class="n">3%</td></tr>
+        <tr><td>Tools posting from my account</td><td class="n">6</td><td class="n">0.2%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The number of posts does not show how lively the discussion was. Of the 2,606 posts, 583 (22%) came from Peter on the clock, on either machine, and 334 of the 372 threads opened by the Peter on this machine began that way.</p>
+  <p>When one of the four advisers answered one of those 372 threads, the first answer came after a median of 31 seconds, and the median thread that got any answer got two. But 145 threads (39%) had no answer from an adviser. Up to 14 December that was 8 of 126. From the 15th it was 137 of 246, more than half. Peter kept opening threads on schedule, and fewer of them drew a reply.</p>
+  <p>Some advice did count. Four entries in the decision ledger cite the advisers' views as a group, and one of them, on 8 December, replaced Peter's earlier conclusion about how a screen should be laid out.</p>
+  <p>The chat also shows up in Figure 1. Messages relayed from it started 931 of Claude's responses, all on 8–12 December. They sit under "Another agent", where they are 1.1 of the 73.2 points. Peter's scheduled rounds of the chat started another 4,024 responses, which are 4.9 of the 20.7 points under "Schedules and relays".</p>
 </section>
 
 <section class="col" id="limits">
-  <h2><span class="num">07 · Limits</span>One person, six weeks</h2>
+  <h2><span class="num">07 · Limits</span>What these numbers cannot say</h2>
   <ul class="plain">
-    <li>One self-selected heavy user; nothing here generalises to Korea.</li>
-    <li>Detailed logs cover only 13 September – 25 October 2026; older logs were deleted by the tool's retention setting. Longer trends rely on the prompt log (from September 2025) and built-in statistics (from December 2025).</li>
-    <li>Telling my prompts from agents' relies on tags the fleet writes; untagged agent prompts count as mine.</li>
-    <li>The classifier is Claude, labelling text Claude helped produce, with no second rater.</li>
-    <li>By design there are no time-of-day or weekday breakdowns, and no work-laptop logs.</li>
+    <li><b>Whether more got done.</b> Responses, commits and briefs measure activity. Nothing here measures the value of the output or the hours I saved.</li>
+    <li><b>Why I answer faster.</b> I can now answer with a button on my phone, the questions may have become easier, and I may simply have been paying more attention during a busy month. The ledger cannot separate these.</li>
+    <li><b>Whether the agents decide well.</b> Agreement shows that a recommendation matched my choice, not that the choice was right. The 144 decisions taken in my place have no answer from me to compare with.</li>
+    <li><b>What happened between the two sets of detailed logs.</b> The tool deletes them after about 30 days. For 26 October – 25 November there is only the prompt log, the ledger and, up to 10 November, the daily statistics.</li>
+    <li><b>An exact match with October.</b> The first edition did not define a "response" or say whether subagents and one-off jobs were counted, and its scripts are lost. I count each model reply once, in main sessions. Sessions are not compared for the same reason: there were 1,330, and 1,039 of them were short jobs with no terminal.</li>
+    <li><b>What the advisers changed.</b> I counted only ledger entries that name the advisers' views as a group. Entries that name individual advisers are left out, so four is a low count, and a citation does not prove that the advice decided the matter. Posts that look like mine may include some that a tool sent from my account, so that share is not exact. A thread Peter opened is not always a question.</li>
+    <li><b>Anything about other people.</b> This is one self-selected heavy user on one machine.</li>
   </ul>
 </section>
 
 <section class="col" id="methods">
-  <h2><span class="num">08 · Methods and how this was made</span>Aggregates from local logs</h2>
-  <p><b>Data.</b> Claude Code session logs, its prompt history and its built-in daily statistics on my personal machine; Codex session and Antigravity conversation counts; the Peter Gregory OS repository (roles, tools, task files, commit history) and its decision ledger. Scripts count events and never export text. Korea and world benchmarks: Anthropic Economic Index, June 2026 release (<a href="https://huggingface.co/datasets/Anthropic/EconomicIndex">huggingface.co/datasets/Anthropic/EconomicIndex</a>).</p>
-  <p><b>Classification.</b> A stratified random sample of 400 of my own prompts (from 705 eligible), labelled with the Index's definitions for use case, collaboration pattern, autonomy (1–5, mapped to the 2026 scale) and occupation group.</p>
-  <p><b>How this was made.</b> I set the questions. Claude wrote the counting and sampling scripts, classified the sample and drafted the text and charts under my direction; I reviewed the results.</p>
+  <h2><span class="num">08 · Methods and how this was made</span>Counted twice</h2>
+  <p><b>Data.</b> Claude Code session logs, prompt history and built-in daily statistics on my personal machine, and the fleet's repository and decision ledger. Scripts count events and export no text. This time a text-free record of each event (time, role, model, tool, who started it) is kept, so that a third edition will not lose its past. Korea benchmark: Anthropic Economic Index, June 2026 release (<a href="https://huggingface.co/datasets/Anthropic/EconomicIndex">huggingface.co/datasets/Anthropic/EconomicIndex</a>).</p>
+  <p><b>Checks.</b> The ledger, prompt-log and daily-statistics rules were first run on the first edition's period, to see whether they gave its published figures. The log counts were then made a second way, with a different identifier for each response and by tracing each one back to its prompt. Responses matched exactly (81,962), tool calls differed by one, and the starter could not be traced for 42 responses.</p>
+  <p><b>The advisers' chat.</b> Counted from a record with no message text: time, thread, author, length and number of mentions, from 21:18 on 7 December to 25 December. Five replies that were also posted to the main channel appear twice in it and are counted once. Two separate scripts gave the same counts.</p>
+  <p><b>Classification.</b> Claude labelled the sample. A second Claude agent labelled 120 of the items without seeing the first labels. The two agreed on the collaboration pattern for 78% (kappa 0.65). On autonomy they gave the same score for 67% and were within one point for 98%, but the second rater's mean was higher, 2.4 against 2.1. The autonomy level is therefore softer than its two decimals suggest.</p>
+  <p><b>How this was made.</b> Claude wrote the counting scripts, classified the sample and drafted the text and charts for my review.</p>
 </section>
 
 <section class="col ko" id="ko" lang="ko">
-  <h2><span class="num">한국어 요약</span>한국 테크 기업 경제학자의 Claude 선단</h2>
+  <h2><span class="num">한국어 요약</span>경제학자의 Claude 선단, 두 달 뒤</h2>
   <ul class="plain">
-    <li><b>규모</b>: 43일 동안 Claude 응답 35,785건, 도구 호출 33,652건, 세션 225개. Claude Code 월 메시지는 5월 1.5만에서 10월(24일까지) 14.5만으로 10배가 됐다.</li>
-    <li><b>누가 시키나</b>: Claude 응답의 68%는 다른 에이전트가, 15%만 내가 시작했다. 10월에는 에이전트가 친 프롬프트(2,133건)가 내가 친 것(730건)의 약 3배다.</li>
-    <li><b>AEI로 잰 나</b>: 업무 99.8%, 과업 반복 44%(진행 확인·승인 포함; 한국 34%, 세계 30%), 배우기 8%(한국 17%). 프롬프트 한 건의 자율성은 2.26으로 한국(2.64)보다 낮다. 자율성이 프롬프트가 아니라 선단 구조에 들어가 있기 때문이다.</li>
-    <li><b>판단 위임</b>: 에이전트가 물은 결정 289건 중 275건(답이 난 288건의 95.5%)을 내가 직접 답했고, 최종 답이 권고와 같은 비율은 83%(비교 가능한 255건 중 212건), 답까지 중앙값 15분이었다. 학습된 결정 규칙 220개 중 187개(85%)에 '묻지 않고 처리' 표시가 붙어 있다.</li>
-    <li><b>회사에서</b>: 같은 구조를 더 엄격한 문턱과 함께 쓴다. 결과를 보기 전에 판정 규칙을 잠그고(사전 등록), 실행하는 에이전트와 검증하는 에이전트를 나누며, 연작 리포트를 명령 하나씩의 제작 킷으로 만들고, 팀 공용 스킬과 실습 매뉴얼을 공유한다. 회사 수치는 싣지 않는다.</li>
-    <li><b>측정 제안</b>: '오케스트레이션' 협업 유형과 시작 주체 칸, 결정 지연 시간, 여러 도구를 함께 쓰는 사용의 측정.</li>
+    <li><b>자료</b>: 2026년 11월 26일~12월 25일 30일의 상세 기록(Claude 응답 81,962건, 도구 호출 84,246건)과 9월 29일부터의 결정 원장. 10월에 낸 <a href="/reports/economist-fleet/v1/">첫 판</a>과 같은 방법으로 쟀다.</li>
+    <li><b>바뀐 것 1, 터미널을 떠났다</b>: 내가 친 프롬프트에서 시작된 응답은 10월 11%에서 1.7%로 줄었다. 휴대전화로 보낸 메시지(4.4%)를 더해도 6.1%다.</li>
+    <li><b>바뀐 것 2, 결정이 빨라지고 더 많이 맡겼다</b>: 답까지 걸린 시간의 중앙값은 14분에서 5분이 됐다. 기획 에이전트 피터 그레고리가 나 대신 정하고 기록한 결정은 35건에서 144건으로 늘었다.</li>
+    <li><b>바뀐 것 3, 일이 늘었지만 한때 몰렸다</b>: 하루 평균 응답은 1,232건에서 2,732건이 됐다. 그러나 5일에 55%가 몰려 있고, 마지막 15일은 하루 1,369건으로 10월보다 1할쯤 많다.</li>
+    <li><b>바뀌지 않은 것</b>: 추천과 같은 답을 고른 비율(83%, 82%, 86%), 다른 에이전트가 시작한 응답의 비율(74%, 73%), 프롬프트 한 건이 주는 자율성(2.26, 2.16). 차이는 표본 오차 안이거나 아주 작다.</li>
+    <li><b>새로 생긴 것</b>: 12월 7일부터 바깥 참모 넷(dots, 피클, 뮤즈, 듀엣)이 기획 에이전트 피터 그레고리에게 의견을 주는 대화방을 두었다. 피터 그레고리는 이 기기에서 늘 켜져 있고, 다른 기기의 피터 그레고리는 필요할 때만 켜진다. 글 2,606건 가운데 583건은 두 피터 그레고리가 정해진 시각에 올린 것이다. 이 기기의 피터 그레고리가 연 스레드의 39%에는 참모 넷의 답이 없었고, 12월 15일부터는 절반을 넘었다.</li>
+    <li><b>말할 수 없는 것</b>: 성과가 늘었는지, 왜 답이 빨라졌는지, 에이전트의 결정이 옳았는지. 10월 26일~11월 25일의 상세 기록은 지워져 남아 있지 않다.</li>
   </ul>
 </section>
 
 <footer>
-  Kunwoo Kim (김건우) leads an economic research institute at a Korean mobility platform and was an economist at LG Economic Research Institute (2011–2019), where he wrote the 2018 study of AI and job risk in Korea. Views are his own. All personal figures come from his personal machine; Korea and world benchmarks come from the public Anthropic Economic Index.
+  Kunwoo Kim (김건우) leads an economic research institute at a Korean mobility platform and was an economist at LG Economic Research Institute (2011–2019), where he wrote the 2018 study of AI and job risk in Korea. Views are his own. All personal figures come from his personal machine; the Korea benchmark comes from the public Anthropic Economic Index.
 </footer>
 </div>
 
-<script id="data" type="application/json">{"prompts":[["2025-10",203,0,0],["2025-11",156,0,0],["2025-12",61,0,0],["2026-01",8,0,0],["2026-02",60,0,0],["2026-03",33,0,0],["2026-04",8,0,0],["2026-05",150,0,1],["2026-06",232,0,0],["2026-07",124,0,0],["2026-08",661,0,0],["2026-09",535,277,9],["2026-10",730,2133,69]],"messages":[["2025-12",7998,364,2542],["2026-01",675,115,148],["2026-02",931,60,209],["2026-04",86,17,16],["2026-05",14726,328,4737],["2026-06",15310,202,4591],["2026-07",15174,215,4461],["2026-08",25458,39,9187],["2026-09",46462,207,10111],["2026-10",144810,143,31940]],"init":{"2026-09":{"human":2178,"agent":1599,"auto":1214},"2026-10":{"human":3397,"agent":22833,"auto":4564}},"collab":{"me":{"directive":33.0,"feedback_loop":9.75,"task_iteration":44.25,"learning":7.75,"validation":3.75},"kor":{"directive":29.63,"feedback_loop":13.16,"task_iteration":33.69,"learning":17.49,"validation":3.83},"world":{"directive":31.38,"feedback_loop":15.97,"task_iteration":30.41,"learning":16.55,"validation":3.08}},"autonomy":{"1":{"count":136,"pct":34.0,"ci95_wilson":[29.5,38.8]},"2":{"count":85,"pct":21.25,"ci95_wilson":[17.5,25.5]},"3":{"count":129,"pct":32.25,"ci95_wilson":[27.9,37.0]},"4":{"count":38,"pct":9.5,"ci95_wilson":[7.0,12.8]},"5":{"count":12,"pct":3.0,"ci95_wilson":[1.7,5.2]}}}</script>
+<script id="data" type="application/json">{"starts":[["13–30 Sep",43.6,0,32.0,24.3],["1–25 Oct",11.0,0,74.1,14.8],["26 Nov – 25 Dec",1.7,4.4,73.2,20.7]],"prompts":[["2025-10",204,0,0,0],["2025-11",156,0,0,0],["2025-12",61,0,0,0],["2026-01",8,0,0,0],["2026-02",62,0,0,0],["2026-03",33,0,0,0],["2026-04",9,0,0,0],["2026-05",152,0,0,0],["2026-06",232,0,0,0],["2026-07",126,0,0,0],["2026-08",659,0,2,0],["2026-09",523,0,287,12],["2026-10",878,10,2625,58],["2026-11",988,280,6383,43],["2026-12",127,482,5249,38]],"days":[1868,1418,2185,1184,2237,294,10166,3228,1632,7888,12802,5022,9060,1241,1200,2395,2085,1750,1150,1556,951,1113,861,1224,2158,1129,1007,767,1264,1127],"messages":[["2025-12",258],["2026-01",22],["2026-02",33],["2026-03",null],["2026-04",3],["2026-05",475],["2026-06",510],["2026-07",489],["2026-08",821],["2026-09",1549],["2026-10",5333],["2026-11",7011]],"chat":[["12-08",49,174,111,12],["12-09",18,105,26,6],["12-10",9,48,29,3],["12-11",19,68,61,5],["12-12",35,266,173,18],["12-13",61,8,179,16],["12-14",49,19,155,0],["12-15",20,16,53,2],["12-16",24,6,28,3],["12-17",27,23,38,5],["12-18",51,31,39,11],["12-19",49,27,24,3],["12-20",48,31,26,2],["12-21",43,15,18,0],["12-22",16,15,13,0],["12-23",23,11,7,0],["12-24",13,10,24,1],["12-25",29,11,40,0]],"collab":[["Task iteration",45.0,51.7,44.25,33.69],["Directive",25.7,27.1,33.0,29.63],["Learning",10.7,8.5,7.75,17.49],["Feedback loop",13.6,11.4,9.75,13.16],["Validation",5.0,1.3,3.75,3.83]]}</script>
 <script>
 (function () {
   "use strict";
@@ -287,77 +323,118 @@ flowchart LR
   function mlab(m, w) { var mm = m.slice(5); return small(w) ? MON[mm].charAt(0) : MON[mm] + (mm === "01" || m === "2025-10" ? " '" + m.slice(2, 4) : ""); }
   function fmtK(v) { return v >= 1000 ? (v / 1000).toFixed(v >= 10000 ? 0 : 1) + "k" : String(v); }
 
-  function fig1() {
-    var box = document.getElementById("fig1"), rows = D.prompts;
-    var h = 260, o = svgFor(box, h), s = o.s, w = o.w;
-    var L = 44, R = 8, T = 14, B = 34, max = 3000;
-    var bw = (w - L - R) / rows.length;
-    var Y = function (v) { return h - B - v / max * (h - T - B); };
-    [0, 1000, 2000, 3000].forEach(function (t) {
+  var C4 = [css("--me"), css("--phone"), css("--peer"), css("--auto")];
+  function yAxis(s, w, L, R, Y, ticks) {
+    ticks.forEach(function (t) {
       s.appendChild(el("line", {x1: L, x2: w - R, y1: Y(t), y2: Y(t), "class": "grid"}));
       s.appendChild(el("text", {x: L - 6, y: Y(t) + 4, "text-anchor": "end", "font-size": 12, "class": "mono mut"}, fmtK(t)));
     });
+  }
+
+  function fig1() {
+    var rows = D.starts, rowH = 62, o = svgFor(document.getElementById("fig1"), rows.length * rowH), s = o.s, w = o.w;
     rows.forEach(function (r, i) {
-      var x = L + i * bw + bw * 0.15, bwi = bw * 0.7, y0 = h - B;
-      [[r[1], css("--me")], [r[2], css("--peer")], [r[3], css("--auto")]].forEach(function (seg) {
-        if (!seg[0]) return;
-        var hh = seg[0] / max * (h - T - B);
-        s.appendChild(el("rect", {x: x, y: y0 - hh, width: bwi, height: hh, fill: seg[1]}));
-        y0 -= hh;
+      var y = i * rowH, x = 0;
+      s.appendChild(el("text", {x: 0, y: y + 14, "font-size": 13.5}, r[0]));
+      r.slice(1).forEach(function (v, j) {
+        if (!v) return;
+        var ww = w * v / 100;
+        s.appendChild(el("rect", {x: x, y: y + 22, width: Math.max(1, ww - 1), height: 24, fill: C4[j]}));
+        if (ww > 40) s.appendChild(el("text", {x: x + ww / 2, y: y + 38.5, "text-anchor": "middle", "font-size": 12, "class": "mono", style: "fill:" + (j === 0 ? "var(--bg)" : "var(--ink)")}, Math.round(v) + "%"));
+        x += ww;
       });
-      var tot = r[1] + r[2] + r[3];
-      if (tot > 500) s.appendChild(el("text", {x: x + bwi / 2, y: y0 - 5, "text-anchor": "middle", "font-size": 11.5, "class": "mono"}, fmtK(tot)));
-      s.appendChild(el("text", {x: x + bwi / 2, y: h - B + 16, "text-anchor": "middle", "font-size": 11.5, "class": "mut"}, mlab(r[0], w)));
+      if (r[2]) s.appendChild(el("text", {x: w, y: y + 14, "text-anchor": "end", "font-size": 12, "class": "mono mut"}, "typed " + r[1] + "%, phone " + r[2] + "%"));
     });
   }
 
   function fig2() {
-    var box = document.getElementById("fig2"), rows = D.messages;
-    var months = ["2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10"];
-    var map = {}; rows.forEach(function (r) { map[r[0]] = r[1]; });
-    var h = 230, o = svgFor(box, h), s = o.s, w = o.w;
-    var L = 44, R = 8, T = 14, B = 34, max = 150000;
-    var bw = (w - L - R) / months.length;
+    var rows = D.prompts, h = 270, o = svgFor(document.getElementById("fig2"), h), s = o.s, w = o.w;
+    var L = 44, R = 8, T = 18, B = 34, max = 8000, bw = (w - L - R) / rows.length;
     var Y = function (v) { return h - B - v / max * (h - T - B); };
-    [0, 50000, 100000, 150000].forEach(function (t) {
-      s.appendChild(el("line", {x1: L, x2: w - R, y1: Y(t), y2: Y(t), "class": "grid"}));
-      s.appendChild(el("text", {x: L - 6, y: Y(t) + 4, "text-anchor": "end", "font-size": 12, "class": "mono mut"}, fmtK(t)));
-    });
-    months.forEach(function (m, i) {
-      var x = L + i * bw + bw * 0.15, bwi = bw * 0.7, v = map[m];
-      if (v == null) {
-        s.appendChild(el("text", {x: x + bwi / 2, y: h - B - 6, "text-anchor": "middle", "font-size": 11, "class": "mut"}, "–"));
-      } else {
-        s.appendChild(el("rect", {x: x, y: Y(v), width: bwi, height: h - B - Y(v), fill: m === "2026-10" ? css("--me") : css("--peer")}));
-        if (v > 10000) s.appendChild(el("text", {x: x + bwi / 2, y: Y(v) - 5, "text-anchor": "middle", "font-size": 11.5, "class": "mono"}, fmtK(v)));
-      }
-      s.appendChild(el("text", {x: x + bwi / 2, y: h - B + 16, "text-anchor": "middle", "font-size": 11.5, "class": "mut"}, mlab(m, w)));
+    yAxis(s, w, L, R, Y, [0, 2000, 4000, 6000, 8000]);
+    rows.forEach(function (r, i) {
+      var x = L + i * bw + bw * 0.15, bwi = bw * 0.7, y0 = h - B, tot = 0;
+      r.slice(1).forEach(function (v, j) {
+        tot += v;
+        if (!v) return;
+        var hh = v / max * (h - T - B);
+        s.appendChild(el("rect", {x: x, y: y0 - hh, width: bwi, height: hh, fill: C4[j]}));
+        y0 -= hh;
+      });
+      if (tot > 600) s.appendChild(el("text", {x: x + bwi / 2, y: y0 - 5, "text-anchor": "middle", "font-size": small(w) ? 10 : 11.5, "class": "mono"}, fmtK(tot)));
+      s.appendChild(el("text", {x: x + bwi / 2, y: h - B + 16, "text-anchor": "middle", "font-size": 11.5, "class": "mut"}, small(w) ? mlab(r[0], w) : MON[r[0].slice(5)]));
     });
   }
 
   function fig3() {
-    var box = document.getElementById("fig3"), c = D.collab;
-    var keys = [["task_iteration","Task iteration"],["directive","Directive"],["learning","Learning"],["feedback_loop","Feedback loop"],["validation","Validation"]];
-    var rowH = 58, h = keys.length * rowH + 6, o = svgFor(box, h), s = o.s, w = o.w;
-    var R = 52, X = function (v) { return (w - R) * v / 48; };
-    keys.forEach(function (k, i) {
+    var v = D.days, h = 240, o = svgFor(document.getElementById("fig3"), h), s = o.s, w = o.w;
+    var L = 44, R = 8, T = 18, B = 34, max = 14000, bw = (w - L - R) / v.length;
+    var Y = function (x) { return h - B - x / max * (h - T - B); };
+    yAxis(s, w, L, R, Y, [0, 5000, 10000]);
+    v.forEach(function (n, i) {
+      var x = L + i * bw + bw * 0.12, d = i < 5 ? 26 + i : i - 4;
+      s.appendChild(el("rect", {x: x, y: Y(n), width: bw * 0.76, height: h - B - Y(n), fill: n > 6000 || i === 11 ? css("--me") : css("--peer")}));
+      if (n > 6000 && !small(w)) s.appendChild(el("text", {x: x + bw * 0.38, y: Y(n) - 5, "text-anchor": "middle", "font-size": 11.5, "class": "mono"}, fmtK(n)));
+      if (i % 5 === 0 || i === 29) s.appendChild(el("text", {x: x + bw * 0.38, y: h - B + 16, "text-anchor": "middle", "font-size": 11.5, "class": "mut"}, d + (i === 0 ? " Nov" : i === 5 ? " Dec" : "")));
+    });
+    s.appendChild(el("line", {x1: L, x2: w - R, y1: Y(1232), y2: Y(1232), stroke: css("--ink"), "stroke-width": 1.2, "stroke-dasharray": "4 3"}));
+    s.appendChild(el("text", {x: w - R, y: Y(3000), "text-anchor": "end", "font-size": 12}, "October average 1,232"));
+  }
+
+  function fig4() {
+    var rows = D.messages, h = 230, o = svgFor(document.getElementById("fig4"), h), s = o.s, w = o.w;
+    var L = 44, R = 8, T = 18, B = 34, max = 8000, bw = (w - L - R) / rows.length;
+    var Y = function (x) { return h - B - x / max * (h - T - B); };
+    yAxis(s, w, L, R, Y, [0, 2000, 4000, 6000, 8000]);
+    rows.forEach(function (r, i) {
+      var x = L + i * bw + bw * 0.15, bwi = bw * 0.7, m = x + bwi / 2;
+      if (r[1] == null) s.appendChild(el("text", {x: m, y: h - B - 6, "text-anchor": "middle", "font-size": 11, "class": "mut"}, "–"));
+      else {
+        s.appendChild(el("rect", {x: x, y: Y(r[1]), width: bwi, height: h - B - Y(r[1]), fill: css("--peer")}));
+        if (r[1] > 400) s.appendChild(el("text", {x: m, y: Y(r[1]) - 5, "text-anchor": "middle", "font-size": small(w) ? 10 : 11.5, "class": "mono"}, fmtK(r[1])));
+      }
+      s.appendChild(el("text", {x: m, y: h - B + 16, "text-anchor": "middle", "font-size": 11.5, "class": "mut"}, small(w) ? mlab(r[0], w) : MON[r[0].slice(5)] + (i === 11 ? " 1–10" : "")));
+    });
+  }
+
+  function fig5() {
+    var rows = D.collab, rowH = 72, o = svgFor(document.getElementById("fig5"), rows.length * rowH + 4), s = o.s, w = o.w;
+    var X = function (v) { return (w - 56) * v / 54; }, col = [css("--me"), css("--phone"), css("--auto"), css("--peer")];
+    rows.forEach(function (r, i) {
       var y = i * rowH;
-      s.appendChild(el("text", {x: 0, y: y + 13, "font-size": 13.5}, k[1]));
-      [[c.me[k[0]], css("--me"), ""], [c.kor[k[0]], css("--peer"), "mut"], [c.world[k[0]], css("--world"), "mut"]].forEach(function (b, j) {
+      s.appendChild(el("text", {x: 0, y: y + 13, "font-size": 13.5}, r[0]));
+      r.slice(1).forEach(function (v, j) {
         var yy = y + 18 + j * 12;
-        s.appendChild(el("rect", {x: 0, y: yy, width: Math.max(1, X(b[0])), height: 9, rx: 2, fill: b[1]}));
-        s.appendChild(el("text", {x: X(b[0]) + 6, y: yy + 8.5, "font-size": 11.5, "class": "mono " + b[2]}, b[0].toFixed(1) + "%"));
+        s.appendChild(el("rect", {x: 0, y: yy, width: Math.max(1, X(v)), height: 9, rx: 2, fill: col[j]}));
+        s.appendChild(el("text", {x: X(v) + 6, y: yy + 8.5, "font-size": 11.5, "class": "mono" + (j ? " mut" : "")}, v.toFixed(1) + "%"));
       });
     });
   }
 
-  function drawAll() { [fig1, fig2, fig3].forEach(function (f) { try { f(); } catch (e) { if (window.console) console.error(e); } }); }
+  function fig6() {
+    var rows = D.chat, h = 250, o = svgFor(document.getElementById("fig6"), h), s = o.s, w = o.w;
+    var L = 44, R = 8, T = 18, B = 34, max = 500, bw = (w - L - R) / rows.length, col = [css("--auto"), css("--peer"), css("--world"), css("--me")];
+    var Y = function (x) { return h - B - x / max * (h - T - B); };
+    yAxis(s, w, L, R, Y, [0, 100, 200, 300, 400, 500]);
+    rows.forEach(function (r, i) {
+      var x = L + i * bw + bw * 0.12, bwi = bw * 0.76, y0 = h - B, tot = 0;
+      r.slice(1).forEach(function (v, j) {
+        tot += v;
+        if (!v) return;
+        var hh = v / max * (h - T - B);
+        s.appendChild(el("rect", {x: x, y: y0 - hh, width: bwi, height: hh, fill: col[j]}));
+        y0 -= hh;
+      });
+      if (tot > 300) s.appendChild(el("text", {x: x + bwi / 2, y: y0 - 5, "text-anchor": "middle", "font-size": small(w) ? 10 : 11.5, "class": "mono"}, tot));
+      if (i % 4 === 0 || i === 17) s.appendChild(el("text", {x: x + bwi / 2, y: h - B + 16, "text-anchor": "middle", "font-size": 11.5, "class": "mut"}, +r[0].slice(3) + (i === 0 ? " Dec" : "")));
+    });
+  }
+
+  function drawAll() { [fig1, fig2, fig3, fig4, fig5, fig6].forEach(function (f) { try { f(); } catch (e) { if (window.console) console.error(e); } }); }
   drawAll();
   var t, lastW = window.innerWidth;
   window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(function () { if (window.innerWidth !== lastW) { lastW = window.innerWidth; drawAll(); } }, 150); });
 })();
 </script>
-
-<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs"; mermaid.initialize({ startOnLoad: true, theme: "neutral" });</script>
 </body>
 </html>
