@@ -1,6 +1,6 @@
 ---
 title: "Mapping NBER's AI Research in 2026"
-summary: "As of December 23, 2026 · based on NBER working papers"
+summary: "As of December 29, 2026 · based on NBER working papers"
 draft: false
 translationKey: "nber-ai-research-2026"
 url: "/en/posts/nber-ai-research-2026/"
@@ -19,17 +19,17 @@ tags:
   - ai-trends
 ---
 
-*As of December 23, 2026 · based on NBER working papers*
+*As of December 29, 2026 · based on NBER working papers*
 
 Put this year's NBER papers on AI side by side and you can see economists doing two things at once. They track **where workers and firms use AI and what changes as a result**, and in their own research they use AI to survey occupational tasks and to rerun the calculations behind published papers. It was less a year in which conclusions about productivity or jobs converged on one side than a year in which questions once lumped into a single number could finally be measured separately.
 
 # 2026 in Numbers
 
-The edited list for January–December has **99 papers**. I added 1 paper from October, 4 from November and 8 from December to the 86-paper list as of November 28, and removed duplicates by working-paper number. Of these, **27 are featured papers of the month** and **72 are on the additional list**. The focus is on the economic effects of AI and on research that uses AI, with adjacent work on automation and machine learning included where it helps interpretation. The December 15 update added three papers (w36129, w36136, and w36146), the December 22 update added two (w36164 and w36166), and the December 23 update added one (w36156). This is not a classified count of everything NBER published. So the month-to-month differences below cannot be read as evidence that AI research grew or shrank, and December is a mid-month count as of December 23.
+The edited list for January–December has **105 papers**. I added 1 paper from October, 4 from November and 14 from December to the 86-paper list as of November 28, and removed duplicates by working-paper number. Of these, **27 are featured papers of the month** and **78 are on the additional list**. The focus is on the economic effects of AI and on research that uses AI, with adjacent work on automation and machine learning included where it helps interpretation. The December 15 update added three papers (w36129, w36136, and w36146), the December 22 update added two (w36164 and w36166), the December 23 update added one (w36156), and the December 29 update added six (w36170, w36172, w36173, w36180, w36184, and w36195). This is not a classified count of everything NBER published. So the month-to-month differences below cannot be read as evidence that AI research grew or shrank, and December is a provisional count through December 29.
 
 | Month | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
-| Edited list | 8 | 8 | 8 | 8 | 8 | 7 | 9 | 7 | 7 | 8 | 13 | 8 | **99** |
+| Edited list | 8 | 8 | 8 | 8 | 8 | 7 | 9 | 7 | 7 | 8 | 13 | 14 | **105** |
 
 # What Changed Compared with 2024
 
@@ -335,11 +335,11 @@ For featured papers I chose the two or three that best show the month's research
 
 **Reading them together: if AI accelerates innovation, does the whole economy speed up?** Galor presents a dynamic model in which, if AI crosses the threshold of creating new technology without human help, the slow productivity trend so far could turn into far faster growth. He does not confirm such a transition in current productivity statistics, nor does he estimate when the threshold might be reached. Jones and Tonetti, above, argue that the tasks left to labor can become the bottleneck for growth. Read side by side, the issue is not only how smart AI becomes. **Is the speed at which AI creates new knowledge the same as the speed at which firms put that knowledge into production?** The assumptions that separate the two studies are worth telling apart.
 
-## December: AI in Household Models, Classrooms, and Early Careers
+## December: AI in Research, Classrooms, and Early Careers
 
-**[Structural Macroeconomics with AI Agents](https://www.nber.org/papers/w36089)** · Antonio Coppola, Andreas Schaab · w36089
+**[AI for Scientific Discovery: How Researchers Use Claude](https://www.nber.org/papers/w36184)** · Johannes Hermle, Benjamin Jones, Lukas Althoff, Ryan Heller, Thomas Lyttelton, Carolyn Stein, Nathan Wilmers, Maxim N. Massenkoff, Peter McCrory · w36184
 
-**Research tools · structural model and simulation.** In a consumption–saving model, replaced only the household decision rules with a pretrained language model. Once fitted, it reproduced consumption patterns it was not fitted on — such as spending dropping sharply when unemployment benefits end — better than a standard rational-expectations model. The result is a particular model matching past patterns, not a test of how real households would respond to a new social insurance policy.
+**Research practice · usage logs, survey, and model.** The authors analyze 207,000 research sessions on Claude and Claude Code using privacy-preserving methods, alongside a survey of 528 scientists. Usage is relatively concentrated in mathematics, statistics and computer science, and in data analysis and writing rather than idea generation or data collection. The top fifth of tasks by estimated AI performance receive two to four times the usage predicted by researchers' time allocation. About 40% of surveyed researchers who actively use AI expect AI to carry out entire research projects by 2030. These are usage patterns, expectations and modeled acceleration potential, not causal estimates of realized scientific productivity or an AI adoption rate for all scientists.
 
 **[The Effects of Teacher-Facing Generative AI: National K-12 Evidence](https://www.nber.org/papers/w36146)** · Christopher Campos, Eric Chyn, Ryan Lee, John Singleton · w36146
 
@@ -351,11 +351,17 @@ For featured papers I chose the two or three that best show the month's research
 
 **Other papers worth a look**
 
+- [Structural Macroeconomics with AI Agents](https://www.nber.org/papers/w36089) · Antonio Coppola, Andreas Schaab · w36089
 - [Unafraid and Underpaid: Occupational Choice When Workers Disagree About AI](https://www.nber.org/papers/w36094) · Joshua S. Gans, Peter Landry · w36094
 - [Forecast Information: A Practitioner’s Guide to Incorporating AI Predictions Into Empirical Measurement](https://www.nber.org/papers/w36129) · Ryan E. Kessler, Dmitry Taubinsky · w36129 ([author's public version](https://arxiv.org/pdf/2612.02894))
 - [A Theory of Partial Automation: Will Jobs be Commoditized or Winner-Take-All?](https://www.nber.org/papers/w36136) · Tianyu Fan, Pascual Restrepo · w36136
 - [An Automated Pipeline for Building Family Trees from Scanned Chinese Genealogies](https://www.nber.org/papers/w36156) · Yue Yu, Carol H. Shiue, Wolfgang Keller · w36156
 - [Artificial Intelligence and the Brave New World in Finance](https://www.nber.org/papers/w36164) · Markus K. Brunnermeier · w36164
+- [The Limits of AI Trading](https://www.nber.org/papers/w36170) · Winston Wei Dou, Itay Goldstein, Zigang Li, Liyan Yang · w36170
+- [When Does AI's Bitter Lesson Hold?](https://www.nber.org/papers/w36172) · Joshua S. Gans · w36172
+- [Human Decisions and Machine Predictions in Multistage Systems](https://www.nber.org/papers/w36173) · E. Jason Baron, Will S. Dobbie, Richard Lombardo, Ashesh Rambachan, Joseph P. Ryan · w36173
+- [Data-Center Backlash and Political Risk to the AI Build-Out](https://www.nber.org/papers/w36180) · Junho Choi, Harrison Hong · w36180
+- [Investment Tournaments](https://www.nber.org/papers/w36195) · Efraim Benmelech, Nicolas Crouzet, Janice C. Eberly · w36195
 
 # Scope of the Count and How to Read It
 
