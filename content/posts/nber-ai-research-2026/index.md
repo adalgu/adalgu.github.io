@@ -2,7 +2,7 @@
 author: Gunn Kim
 date: '2026-11-28'
 title: '2026년 NBER AI 연구 지도'
-summary: '2026년 12월 23일 기준 · NBER 워킹페이퍼를 중심으로'
+summary: '2026년 12월 29일 기준 · NBER 워킹페이퍼를 중심으로'
 draft: false
 slug: "nber-ai-research-2026"
 translationKey: "nber-ai-research-2026"
@@ -18,17 +18,17 @@ tags:
   - ai-trends
 ---
 
-*2026년 12월 23일 기준 · NBER 워킹페이퍼를 중심으로*
+*2026년 12월 29일 기준 · NBER 워킹페이퍼를 중심으로*
 
 올해 NBER에서 읽은 AI 논문을 나란히 놓으면, 경제학자들이 두 가지 일을 동시에 하고 있다는 게 보인다. 노동자와 기업이 AI를 **어디에 쓰고 무엇이 달라지는지** 추적하면서, 자기 연구에서도 AI로 직업별 과업을 조사하고 논문 계산을 다시 돌린다. 생산성이나 일자리에 대한 결론이 한쪽으로 모인 해라기보다, 지금까지 한 숫자로 뭉뚱그렸던 질문을 따로 잴 수 있게 된 해에 가깝다.
 
 # 숫자로 본 2026년
 
-1~12월 편집 목록은 **99편**이다. 11월 28일 기준 목록 86편에 10월 1편, 11월 4편, 12월 8편을 추가하고, 워킹페이퍼 번호로 중복을 제거했다. 이 중 **27편은 월별 대표 논문**, **72편은 추가 목록**이다. AI의 경제적 효과와 AI를 쓴 연구가 중심이고, 해석에 필요한 자동화·머신러닝 인접 연구도 포함했다. 12월 15일 갱신에서 3편(w36129·w36136·w36146), 12월 22일 갱신에서 2편(w36164·w36166), 12월 23일 갱신에서 1편(w36156)을 더했다. 이 숫자는 NBER 전체 발행량이 아니다. 특히 12월은 23일까지 확인한 중간 집계여서 다른 달과 편수를 그대로 비교할 수 없다.
+1~12월 편집 목록은 **105편**이다. 11월 28일 기준 목록 86편에 10월 1편, 11월 4편, 12월 14편을 추가하고, 워킹페이퍼 번호로 중복을 제거했다. 이 중 **27편은 월별 대표 논문**, **78편은 추가 목록**이다. AI의 경제적 효과와 AI를 쓴 연구가 중심이고, 해석에 필요한 자동화·머신러닝 인접 연구도 포함했다. 12월 15일 갱신에서 3편(w36129·w36136·w36146), 12월 22일 갱신에서 2편(w36164·w36166), 12월 23일 갱신에서 1편(w36156), 12월 29일 갱신에서 6편(w36170·w36172·w36173·w36180·w36184·w36195)을 더했다. 이 숫자는 NBER 전체 발행량이 아니다. 특히 12월은 29일까지 확인한 잠정 집계여서 다른 달과 편수를 그대로 비교할 수 없다.
 
 | 월 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 합계 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
-| 편집 목록 | 8 | 8 | 8 | 8 | 8 | 7 | 9 | 7 | 7 | 8 | 13 | 8 | **99** |
+| 편집 목록 | 8 | 8 | 8 | 8 | 8 | 7 | 9 | 7 | 7 | 8 | 13 | 14 | **105** |
 
 # 2024년과 비교하면 무엇이 달라졌나
 
@@ -334,11 +334,11 @@ tags:
 
 **같이 읽기: AI가 혁신을 가속하면 경제 전체도 빨라질까?** Galor는 AI가 사람의 도움 없이 새로운 기술을 만들어낼 수 있는 문턱을 넘는다면, 지금까지의 완만한 생산성 추세가 훨씬 빠른 성장으로 바뀔 수 있다는 동태모형을 제시한다. 현재 생산성 통계에서 그런 전환을 확인한 것이 아니며, 문턱에 언제 도달할지도 추정하지 않는다. 앞의 Jones와 Tonetti는 노동에 남는 과업이 성장의 병목이 될 수 있다고 본다. 두 논문을 나란히 읽으면 쟁점은 ‘AI가 얼마나 똑똑해지느냐’에만 있지 않다. **AI가 새 지식을 만드는 속도와 기업이 그 지식을 실제 생산에 반영하는 속도는 같은가?** 두 연구를 가르는 가정을 구분해서 볼 필요가 있다.
 
-## 12월 AI를 쓰는 가계 모형, 교실과 숙련의 변화
+## 12월 연구 현장의 AI 사용, 교실과 숙련의 변화
 
-**[Structural Macroeconomics with AI Agents](https://www.nber.org/papers/w36089)** · Antonio Coppola, Andreas Schaab · w36089
+**[AI for Scientific Discovery: How Researchers Use Claude](https://www.nber.org/papers/w36184)** · Johannes Hermle, Benjamin Jones, Lukas Althoff, Ryan Heller, Thomas Lyttelton, Carolyn Stein, Nathan Wilmers, Maxim N. Massenkoff, Peter McCrory · w36184
 
-**연구 도구 · 구조 모형과 시뮬레이션.** 소비·저축 모형에서 가계의 의사결정 규칙만 사전학습된 언어모델로 바꿨다. 모형을 맞출 때 쓰지 않은 소비 패턴 가운데 실업급여가 끝날 때 지출이 급감하는 현상 등을 기존 합리적 기대 모형보다 잘 재현했다. 이 결과는 특정 모형에서 과거 패턴을 맞춘 것이며, 새로운 사회보험 정책에 대한 실제 가계의 반응까지 검증한 것은 아니다.
+**연구 현장 · 이용 기록과 설문, 모형.** Claude와 Claude Code의 연구 관련 세션 20만 7천 건을 개인정보 보호 방식으로 분석하고 과학자 528명의 설문으로 보완했다. 수학·통계·컴퓨터과학과 자료 분석·글쓰기에 상대적으로 많이 쓰이고, 실험실 작업이나 자료 수집·아이디어 생성에는 덜 쓰였다. AI가 이론적으로 가장 잘할 수 있다고 평가한 상위 20% 과업의 이용량은 연구자의 해당 과업 시간 비중으로 예측한 값의 2~4배였다. 설문에 참여한 AI 적극 이용 연구자 중 약 40%는 2030년까지 AI가 연구 프로젝트 전체를 수행할 것으로 예상했다. 이용 로그와 기대, 과업별 가속 잠재력을 보여 주지만 실제 연구 생산성의 인과적 향상이나 모든 과학자의 AI 사용률을 측정한 것은 아니다.
 
 **[The Effects of Teacher-Facing Generative AI: National K-12 Evidence](https://www.nber.org/papers/w36146)** · Christopher Campos, Eric Chyn, Ryan Lee, John Singleton · w36146
 
@@ -350,11 +350,17 @@ tags:
 
 **그 밖에 살펴볼 논문**
 
+- [Structural Macroeconomics with AI Agents](https://www.nber.org/papers/w36089) · Antonio Coppola, Andreas Schaab · w36089
 - [Unafraid and Underpaid: Occupational Choice When Workers Disagree About AI](https://www.nber.org/papers/w36094) · Joshua S. Gans, Peter Landry · w36094
 - [Forecast Information: A Practitioner’s Guide to Incorporating AI Predictions Into Empirical Measurement](https://www.nber.org/papers/w36129) · Ryan E. Kessler, Dmitry Taubinsky · w36129 ([저자 공개 원문](https://arxiv.org/pdf/2612.02894))
 - [A Theory of Partial Automation: Will Jobs be Commoditized or Winner-Take-All?](https://www.nber.org/papers/w36136) · Tianyu Fan, Pascual Restrepo · w36136
 - [An Automated Pipeline for Building Family Trees from Scanned Chinese Genealogies](https://www.nber.org/papers/w36156) · Yue Yu, Carol H. Shiue, Wolfgang Keller · w36156
 - [Artificial Intelligence and the Brave New World in Finance](https://www.nber.org/papers/w36164) · Markus K. Brunnermeier · w36164
+- [The Limits of AI Trading](https://www.nber.org/papers/w36170) · Winston Wei Dou, Itay Goldstein, Zigang Li, Liyan Yang · w36170
+- [When Does AI's Bitter Lesson Hold?](https://www.nber.org/papers/w36172) · Joshua S. Gans · w36172
+- [Human Decisions and Machine Predictions in Multistage Systems](https://www.nber.org/papers/w36173) · E. Jason Baron, Will S. Dobbie, Richard Lombardo, Ashesh Rambachan, Joseph P. Ryan · w36173
+- [Data-Center Backlash and Political Risk to the AI Build-Out](https://www.nber.org/papers/w36180) · Junho Choi, Harrison Hong · w36180
+- [Investment Tournaments](https://www.nber.org/papers/w36195) · Efraim Benmelech, Nicolas Crouzet, Janice C. Eberly · w36195
 
 # 집계와 해석의 범위
 
