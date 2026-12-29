@@ -1,6 +1,6 @@
 ---
 title: "Mapping NBER's AI Research in 2026"
-summary: "As of December 22, 2026 · based on NBER working papers"
+summary: "As of December 29, 2026 · based on NBER working papers"
 draft: false
 translationKey: "nber-ai-research-2026"
 url: "/en/posts/nber-ai-research-2026/"
@@ -19,17 +19,17 @@ tags:
   - ai-trends
 ---
 
-*As of December 22, 2026 · based on NBER working papers*
+*As of December 29, 2026 · based on NBER working papers*
 
 Put this year's NBER papers on AI side by side and you can see economists doing two things at once. They track **where workers and firms use AI and what changes as a result**, and in their own research they use AI to survey occupational tasks and to rerun the calculations behind published papers. It was less a year in which conclusions about productivity or jobs converged on one side than a year in which questions once lumped into a single number could finally be measured separately.
 
 # 2026 in Numbers
 
-The edited list for January–December has **98 papers**. I added 1 paper from October, 4 from November and 7 from December to the 86-paper list as of November 28, and removed duplicates by working-paper number. Of these, **30 are featured papers of the month** and **68 are on the additional list**. The focus is on the economic effects of AI and on research that uses AI, with adjacent work on automation and machine learning included where it helps interpretation. The December 15 update added two featured papers from the December 10 release (w36136 and w36146) and one additional paper (w36129), and the December 22 update added two featured papers from the December 16 and 18 releases (w36164 and w36166). This is not a classified count of everything NBER published. So the month-to-month differences below cannot be read as evidence that AI research grew or shrank, and December is a mid-month count as of December 22.
+The edited list for January–December has **104 papers**. I added 1 paper from October, 4 from November and 13 from December to the 86-paper list as of November 28, and removed duplicates by working-paper number. Of these, **34 are featured papers of the month** and **70 are on the additional list**. The focus is on the economic effects of AI and on research that uses AI, with adjacent work on automation and machine learning included where it helps interpretation. The December 15 update added two featured papers from the December 10 release (w36136 and w36146) and one additional paper (w36129), the December 22 update added two featured papers from the December 16 and 18 releases (w36164 and w36166), and the December 29 update added four featured papers (w36184, w36195, w36180 and w36170) and two additional papers (w36172 and w36173). This is not a classified count of everything NBER published. So the month-to-month differences below cannot be read as evidence that AI research grew or shrank, and December is a provisional count through December 29.
 
 | Month | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
-| Edited list | 8 | 8 | 8 | 8 | 8 | 7 | 9 | 7 | 7 | 8 | 13 | 7 | **98** |
+| Edited list | 8 | 8 | 8 | 8 | 8 | 7 | 9 | 7 | 7 | 8 | 13 | 13 | **104** |
 
 # What Changed Compared with 2024
 
@@ -57,7 +57,7 @@ The value also depends on where you look for a disclosure. [A separate study by 
 
 # Papers by Month
 
-For featured papers I chose the two or three that best show the month's research direction or methods. The rest are listed with title, authors and number only. Months follow the first NBER release, not revision dates or social media posting dates.
+For featured papers I chose the one to three that best show the month's research direction or methods; December has more because it is updated weekly. The rest are listed with title, authors and number only. Months follow the first NBER release, not revision dates or social media posting dates.
 
 ## January: Looking Past Exposure to the Capacity to Adapt
 
@@ -368,6 +368,30 @@ For featured papers I chose the two or three that best show the month's research
 **[Where the Young Learn: AI and the Pipeline of Experts](https://www.nber.org/papers/w36166)** · Fernando E. Alvarez, Francisco J. Buera, Nicholas Trachter · w36166
 
 **Labor · vintage human capital theory.** In a vintage human capital model where experience is specific to a technology and is acquired only by doing junior work, the paper shows that when AI changes where the young learn rather than how much, cheaper AI does not erode the value of experience but raises it. AI is a technology of mature vintages, and old technologies pay the highest junior wages because the skills acquired in them are worth less, so they use AI most intensively. Cheaper AI therefore keeps old technologies in use longer, steepens careers and raises the lifetime earnings of every worker. This holds as long as experience is not too substitutable for junior work, and fails if it is as substitutable as AI. When AI is nearly free and experience is essential, the young train almost exclusively in the newest technology. The result comes from a model, not an empirical estimate.
+
+### Update: December 29
+
+**[AI for Scientific Discovery: How Researchers Use Claude](https://www.nber.org/papers/w36184)** · Johannes Hermle, Benjamin Jones, Lukas Althoff, Ryan Heller, Thomas Lyttelton, Carolyn Stein, Nathan Wilmers, Maxim N. Massenkoff, Peter McCrory · w36184
+
+**Research practice · usage logs, survey, and model.** Analyses 207,000 research sessions on Claude and Claude Code with privacy-preserving methods, complemented by a survey of 528 scientists. Relative to the number of researchers, Claude is used more in the formal sciences such as computer science, mathematics and statistics, and less in health and lab-based physical sciences. Across tasks, scientists use it more for data analysis and writing and less for generating ideas and gathering data. A new measure of how well AI can in theory perform each research task tracks usage closely: the 20% of tasks AI performs best receive two to four times the usage predicted by researchers' time on them. Usage is also higher for tasks more suitable for improvement through reinforcement learning, less physical and interpersonal, and subject to fewer restrictions on AI use. In a simple model, the potential to accelerate discovery is highest in computer science and statistics and lower in chemistry and biology, where physical work remains a bottleneck. About 40% of surveyed researchers who actively use AI expect AI models to carry out full research projects on their own by 2030. These are descriptive statistics and expectations from Claude session records and a survey of active users, not a causal estimate of research productivity or an AI use rate for all scientists.
+
+**[Investment Tournaments](https://www.nber.org/papers/w36195)** · Efraim Benmelech, Nicolas Crouzet, Janice C. Eberly · w36195
+
+**Investment · tournament model and quantification.** Compares the late-1990s fiber-optic boom with the current AI computing build-out through a model of an investment tournament. Firms build capital to raise their chance of winning, and because they do not internalize that their investment lowers rivals' chances of winning (business stealing), firms build almost three times the efficient capital stock in both races. Excess investment is a poor proxy for welfare loss, however. Fiber is a highly durable asset that is eventually put to use even after a fire sale, so each excess dollar wastes only **23 cents**. AI hardware depreciates about seven times faster and is less prone to fire sales, but more of it wears out before the race ends, so each excess dollar wastes **61 cents**. These are quantitative results from a calibrated model, not direct estimates of the welfare loss from the AI build-out actually under way.
+
+**[Data-Center Backlash and Political Risk to the AI Build-Out](https://www.nber.org/papers/w36180)** · Junho Choi, Harrison Hong · w36180
+
+**Political economy · county land use and elections.** Compares U.S. counties that received data-center proposals in 2024–2025 with those that did not, across two election cycles. County commissioners in counties that considered a data center were **24–38 percentage points** more likely not to run for reelection in 2026 or to lose votes in a primary, and commissions facing a voter referendum adopted moratoria at **11 times** the rate. Moratorium areas account for a substantial share of planned capacity and top sites, and developers with projects there saw weaker share prices. This is an observational study comparing county land-use decisions and election outcomes.
+
+**[The Limits of AI Trading](https://www.nber.org/papers/w36170)** · Winston Wei Dou, Itay Goldstein, Zigang Li, Liyan Yang · w36170
+
+**Finance · model of AI and human traders.** A market model in which AI investors learn the price formation process through Q-learning from realized profits while human investors form beliefs through level-k thinking. AI investors with different learning rates and exploration intensities still herd onto a single average demand rule through market-clearing price feedback, and that fixed point lies close to the informed rational-expectations demand. Yet AI's information advantage is bounded by human information, and human sophistication limits AI sophistication. When AI has no private signal, naive human investors who ignore price information can earn more than AI if supply volatility is high or if the precision of human signals lies outside an intermediate range; AI trained alongside less sophisticated humans also does worse in a market outside its training environment. These are results from a model and numerical exercises, not estimates from real trading data.
+
+**Other papers worth a look**
+
+- [When Does AI's Bitter Lesson Hold?](https://www.nber.org/papers/w36172) · Joshua S. Gans · w36172
+
+- [Human Decisions and Machine Predictions in Multistage Systems](https://www.nber.org/papers/w36173) · E. Jason Baron, Will S. Dobbie, Richard Lombardo, Ashesh Rambachan, Joseph P. Ryan · w36173
 
 # Scope of the Count and How to Read It
 
